@@ -815,6 +815,35 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    const enrollLabviewBtn = document.getElementById('enrollLabviewBtn');
+    if (enrollLabviewBtn) {
+        enrollLabviewBtn.addEventListener('click', () => {
+            const labviewChip = document.querySelector('#domainChipGroup .domain-chip[data-domain="LabVIEW Training (Tamil / Telugu)"]');
+            if (labviewChip && !labviewChip.classList.contains('selected')) {
+                labviewChip.classList.add('selected');
+                const active = Array.from(domainChips)
+                    .filter((c) => c.classList.contains('selected'))
+                    .map((c) => c.getAttribute('data-domain'));
+                if (selectedDomainsField) selectedDomainsField.value = active.join(', ');
+            }
+
+            const reqBox = document.getElementById('cRequirement');
+            if (reqBox && !reqBox.value.trim()) {
+                reqBox.value = 'Interested in LabVIEW & NI CLAD Training (with post-class training manual).\nPreferred mode (Online / Offline): \nPreferred language (Tamil / Telugu / English): ';
+            }
+
+            const contactSec = document.getElementById('contact');
+            if (contactSec) {
+                contactSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+            setTimeout(() => {
+                const nameInput = document.getElementById('cName');
+                if (nameInput) nameInput.focus({ preventScroll: true });
+            }, 450);
+            showToast('LabVIEW Training (Tamil / Telugu) selected in inquiry form');
+        });
+    }
+
     const openDiscoveryBtn = document.getElementById('openDiscoveryBtn');
     if (openDiscoveryBtn) {
         openDiscoveryBtn.addEventListener('click', () => {
@@ -831,6 +860,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             <option value="Custom Multi-Layer PCB & Power">Custom Multi-Layer PCB &amp; Power</option>
                             <option value="Full-Stack Web / Cloud Platform">Full-Stack Web / Cloud Platform</option>
                             <option value="3D CAD & Industrial Prototyping">3D CAD &amp; Industrial Prototyping</option>
+                            <option value="LabVIEW Training - Online/Offline (Tamil / Telugu / English)">LabVIEW Training &mdash; Online/Offline (Tamil / Telugu / English)</option>
                         </select>
                     </div>
                     <div class="form-group">

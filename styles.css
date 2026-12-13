@@ -2210,6 +2210,128 @@ section {
 }
 
 /* --------------------------------------------------------------------------
+   13B. TRAINING SPOTLIGHT BANNER
+   -------------------------------------------------------------------------- */
+.training-section {
+    padding: 56px 0;
+}
+
+.training-banner-card {
+    background: linear-gradient(135deg, rgba(10, 46, 92, 0.04) 0%, rgba(224, 90, 18, 0.045) 100%), var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 20px;
+    padding: 2.5rem;
+    box-shadow: var(--shadow-md);
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 2.25rem;
+    align-items: center;
+}
+
+.training-badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 1rem;
+}
+
+.training-badge-row .section-subtitle {
+    margin-bottom: 0;
+}
+
+.training-lang-pill {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--brand-orange);
+    background: rgba(224, 90, 18, 0.1);
+    border: 1px solid rgba(224, 90, 18, 0.25);
+    padding: 0.28rem 0.72rem;
+    border-radius: 99px;
+}
+
+.training-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 800;
+    color: var(--brand-navy);
+    line-height: 1.2;
+    margin-bottom: 0.75rem;
+}
+
+.training-desc {
+    font-size: 0.98rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: 1.35rem;
+}
+
+.training-highlights {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-bottom: 1.65rem;
+}
+
+.training-highlights span {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--brand-navy);
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-subtle);
+    padding: 0.32rem 0.72rem;
+    border-radius: 8px;
+}
+
+.training-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+}
+
+.training-info-panel {
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+.training-info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid var(--border-subtle);
+    font-size: 0.86rem;
+}
+
+.training-info-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.training-info-row span:first-child {
+    color: var(--text-muted);
+}
+
+.training-info-row strong {
+    color: var(--brand-navy);
+    font-family: var(--font-display);
+}
+
+@media (max-width: 992px) {
+    .training-banner-card {
+        grid-template-columns: 1fr;
+        padding: 1.75rem;
+    }
+}
+
+/* --------------------------------------------------------------------------
    14. FOOTER
    -------------------------------------------------------------------------- */
 .main-footer {

@@ -1,0 +1,3 @@
+Contact: mailto:spark12labs@gmail.com
+Preferred-Languages: en
+Canonical: https://sparkrdlabs.com/.well-known/security.txt

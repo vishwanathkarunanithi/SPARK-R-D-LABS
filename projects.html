@@ -3,437 +3,265 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SPARK R&D LABS ⚡ | Client Projects</title>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self';">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()">
+    <title>SPARK R&amp;D LABS | Client Projects</title>
+    <meta name="description" content="Explore the portfolios, assessment platforms, campus intelligence dashboards, and AI document suites engineered by SPARK R&D LABS.">
+    <link rel="icon" type="image/png" href="logo.png">
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Outfit:wght@100..900&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400..700&family=Outfit:wght@400..800&family=Space+Grotesk:wght@400..700&display=swap" rel="stylesheet">
     <!-- Main Style -->
-    <link rel="stylesheet" href="styles.css?v=2.5">
-    
-    <!-- MASS RED & YELLOW THEME OVERRIDE WITH TRANSITIONS -->
-    <style>
-        :root {
-            --mass-red: #ff003c;
-            --mass-yellow: #ffb700;
-            --mass-bg: #0a0002;
-            --mass-gradient: linear-gradient(135deg, var(--mass-red), var(--mass-yellow));
-        }
-
-        body {
-            background-color: var(--mass-bg) !important;
-            background-image: radial-gradient(circle at center, rgba(255,0,60,0.1) 0%, rgba(10,0,2,1) 70%) !important;
-            overflow-x: hidden;
-        }
-
-        .main-header {
-            border-bottom: 2px solid var(--mass-red) !important;
-            background: rgba(10, 0, 2, 0.9) !important;
-            box-shadow: 0 4px 30px rgba(255, 0, 60, 0.3) !important;
-        }
-
-        .logo-text .brand-name {
-            color: var(--mass-yellow) !important;
-            text-shadow: 0 0 10px var(--mass-yellow) !important;
-        }
-
-        .nav-item:hover, .nav-item.active {
-            color: var(--mass-yellow) !important;
-            text-shadow: 0 0 8px var(--mass-yellow) !important;
-        }
-
-        /* PAGE LOAD ANIMATION */
-        @keyframes massEntrance {
-            0% { transform: translateY(100px) scale(0.9); opacity: 0; filter: blur(10px); }
-            70% { transform: translateY(-10px) scale(1.02); opacity: 1; filter: blur(0); }
-            100% { transform: translateY(0) scale(1); opacity: 1; }
-        }
-
-        @keyframes titleGlow {
-            0% { filter: drop-shadow(0 0 5px rgba(255,0,60,0.5)); }
-            50% { filter: drop-shadow(0 0 25px rgba(255,183,0,0.9)); }
-            100% { filter: drop-shadow(0 0 5px rgba(255,0,60,0.5)); }
-        }
-
-        .section-title {
-            background: var(--mass-gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            font-size: 3.5rem !important;
-            font-weight: 900 !important;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            animation: titleGlow 2s infinite alternate !important;
-        }
-
-        .section-subtitle {
-            color: var(--mass-red) !important;
-            letter-spacing: 5px !important;
-            font-weight: 800 !important;
-            text-shadow: 0 0 10px var(--mass-red) !important;
-        }
-
-        .section-divider {
-            background: var(--mass-gradient) !important;
-            height: 4px !important;
-            width: 100px !important;
-            box-shadow: 0 0 15px var(--mass-yellow) !important;
-            transition: width 0.5s ease;
-        }
-
-        .section-header:hover .section-divider {
-            width: 250px !important;
-        }
-
-        .section-desc {
-            color: #fff !important;
-            font-size: 1.2rem !important;
-            font-weight: 300;
-        }
-
-        /* MASS CARD HOVER TRANSITIONS */
-        .team-grid {
-            perspective: 1000px;
-        }
-
-        .member-card {
-            border: 2px solid rgba(255,0,60,0.3) !important;
-            background: rgba(20,0,5,0.8) !important;
-            box-shadow: 0 10px 30px rgba(255,0,60,0.1) !important;
-            opacity: 0; 
-            animation: massEntrance 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-            animation-delay: 0.2s; /* Starts after page load */
-            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
-                        box-shadow 0.4s ease, 
-                        border-color 0.4s ease !important;
-            transform-style: preserve-3d;
-        }
-
-        .member-card:nth-child(2) {
-            animation-delay: 0.4s;
-        }
-
-        .member-card:hover {
-            transform: translateY(-15px) scale(1.05) rotateX(5deg) !important;
-            border-color: var(--mass-yellow) !important;
-            box-shadow: 0 20px 50px rgba(255, 183, 0, 0.5), inset 0 0 30px rgba(255,0,60,0.6) !important;
-            z-index: 10;
-        }
-
-        .card-glow {
-            background: var(--mass-gradient) !important;
-            opacity: 0.3 !important;
-            transition: opacity 0.4s ease !important;
-        }
-
-        .member-card:hover .card-glow {
-            opacity: 0.8 !important;
-        }
-
-        .member-tag {
-            background: var(--mass-red) !important;
-            color: #fff !important;
-            box-shadow: 0 0 10px var(--mass-red) !important;
-            font-weight: 800 !important;
-        }
-
-        .member-name {
-            color: var(--mass-yellow) !important;
-            font-size: 2.2rem !important;
-            font-weight: 900 !important;
-            text-transform: uppercase !important;
-            text-shadow: 0 0 5px rgba(255,183,0,0.5) !important;
-            transition: text-shadow 0.3s ease !important;
-        }
-
-        .member-card:hover .member-name {
-            text-shadow: 0 0 20px rgba(255,183,0,1) !important;
-        }
-
-        .member-role {
-            color: #fff !important;
-            font-weight: 500 !important;
-        }
-
-        .member-skills span {
-            border-color: var(--mass-yellow) !important;
-            color: var(--mass-yellow) !important;
-            background: rgba(255,183,0,0.1) !important;
-            font-weight: 700 !important;
-            transition: all 0.3s ease !important;
-        }
-
-        .member-card:hover .member-skills span {
-            background: rgba(255,183,0,0.3) !important;
-            transform: translateY(-2px);
-            box-shadow: 0 5px 10px rgba(255,183,0,0.3) !important;
-        }
-
-        /* BUTTON MASS PULSE */
-        @keyframes pulseMass {
-            0% { box-shadow: 0 0 10px rgba(255,183,0,0.2); }
-            50% { box-shadow: 0 0 25px rgba(255,183,0,0.8); }
-            100% { box-shadow: 0 0 10px rgba(255,183,0,0.2); }
-        }
-
-        .btn-secondary {
-            background: transparent !important;
-            border: 2px solid var(--mass-yellow) !important;
-            color: var(--mass-yellow) !important;
-            font-weight: 800 !important;
-            box-shadow: 0 0 10px rgba(255,183,0,0.2) !important;
-            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
-            animation: pulseMass 2s infinite !important;
-        }
-
-        .btn-secondary:hover {
-            background: var(--mass-yellow) !important;
-            color: #000 !important;
-            transform: scale(1.1) !important;
-            box-shadow: 0 0 30px var(--mass-yellow), 0 0 15px var(--mass-red) !important;
-            animation: none !important; /* Stop pulse to focus on hover scale */
-        }
-
-        .mouse-glow {
-            background: radial-gradient(circle, rgba(255,0,60,0.8) 0%, rgba(255,183,0,0) 70%) !important;
-        }
-
-        /* Full page flash overlay for click */
-        #flashOverlay {
-            position: fixed;
-            top: 0; left: 0; width: 100vw; height: 100vh;
-            background: rgba(255, 183, 0, 0.8);
-            z-index: 9999;
-            pointer-events: none;
-            opacity: 0;
-            transition: opacity 0.1s ease-out;
-        }
-    </style>
+    <link rel="stylesheet" href="styles.css?v=5.0">
 </head>
 <body>
 
-    <div id="flashOverlay"></div>
-    <div class="mouse-glow" id="mouseGlow"></div>
+    <div class="bg-grid-pattern" aria-hidden="true"></div>
+    <div class="mouse-glow" id="mouseGlow" aria-hidden="true"></div>
+    <canvas id="neuralCanvas" aria-hidden="true"></canvas>
 
-    <header class="main-header">
+    <!-- ==================== STICKY HEADER & NAVBAR ==================== -->
+    <header class="main-header" id="mainHeader">
         <div class="header-container">
             <a href="index.html" class="logo-link">
-                <img src="logo.png" alt="SPARK Logo" class="logo-img">
+                <img src="logo.png" alt="SPARK R&amp;D LABS" class="logo-img">
                 <div class="logo-text">
                     <span class="brand-name">SPARK</span>
-                    <span class="brand-sub">R&D LABS</span>
+                    <span class="brand-sub">R&amp;D LABS</span>
                 </div>
             </a>
-            
-            <button class="nav-toggle" id="navToggle" aria-label="Toggle Navigation">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </button>
 
-            <nav class="main-nav" id="mainNav">
+            <nav class="main-nav" id="mainNav" aria-label="Primary Navigation">
                 <ul>
                     <li><a href="index.html#about" class="nav-item">Brotherhood</a></li>
+                    <li><a href="index.html#org-structure" class="nav-item">Architecture</a></li>
                     <li><a href="index.html#team" class="nav-item">Collective</a></li>
                     <li><a href="projects.html" class="nav-item active">Projects</a></li>
                     <li><a href="index.html#contact" class="btn-collab">Start Collaboration</a></li>
                 </ul>
             </nav>
+
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle Navigation" aria-expanded="false">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
         </div>
+        <div class="scroll-progress-bar" id="scrollProgress"></div>
     </header>
 
-    <main style="padding-top: 120px; padding-bottom: 100px;">
-        <section class="team-section" id="projects-list">
+    <main class="projects-hero-main">
+        <section class="projects-hub-section" id="projects-list">
             <div class="container">
                 <div class="section-header center">
-                    <span class="section-subtitle">OUR MASTERPIECES</span>
-                    <h2 class="section-title">Client Projects</h2>
-                    <div class="section-divider"></div>
+                    <span class="section-subtitle">Selected Work</span>
+                    <h1 class="section-title">Client Projects</h1>
                     <p class="section-desc">
-                        Explore the high-octane portfolios, dashboards, and digital products engineered by SPARK R&D LABS.
+                        Explore the interactive portfolios, assessment platforms, IoT dashboards, and AI products engineered by SPARK R&amp;D LABS.
                     </p>
                 </div>
-                
-                <div class="team-grid">
-                    <!-- Project Card: Vimal S -->
-                    <div class="member-card filter-item" data-tilt onclick="handleCardClick('/vimal-portfolio/')" style="cursor: pointer;">
-                        <div class="card-glow"></div>
-                        <div class="member-info" style="margin-top: 20px;">
-                            <span class="member-tag">LIVE</span>
-                            <h3 class="member-name">Vimal S</h3>
-                            <h4 class="member-role">Personal Creative Portfolio</h4>
-                            <div class="member-skills" style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px;">
+
+                <div class="projects-filter-bar" id="projectsFilterBar">
+                    <button type="button" class="filter-btn active" data-proj-filter="all">All Projects (4)</button>
+                    <button type="button" class="filter-btn" data-proj-filter="live">Live Production (2)</button>
+                    <button type="button" class="filter-btn" data-proj-filter="testing">In Testing (2)</button>
+                </div>
+
+                <div class="projects-showcase-grid" id="projectsGrid">
+                    <!-- Project 1: Vimal S -->
+                    <article class="project-hub-card" data-proj-status="live">
+                        <div class="project-preview-banner tone-cyan">
+                            <div class="project-card-top">
+                                <span class="project-status-badge live">
+                                    <span class="status-dot"></span> Live
+                                </span>
+                                <span class="project-domain-tag">Web Portfolio</span>
+                            </div>
+                            <div class="project-preview-mockup">
+                                <div class="mockup-bars">
+                                    <div class="mockup-bar w-70"></div>
+                                    <div class="mockup-bar w-45"></div>
+                                </div>
+                                <div class="mockup-pill-row">
+                                    <span class="mockup-pill">Video Hero</span>
+                                    <span class="mockup-pill">Responsive</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-card-body">
+                            <h2 class="project-title">Vimal S</h2>
+                            <p class="project-subtitle">Personal Creative Portfolio</p>
+                            <p class="project-summary">
+                                Bespoke interactive portfolio featuring custom brand visuals, responsive layouts, and seamless embedded showcase reels.
+                            </p>
+                            <div class="project-tags">
                                 <span>HTML/CSS</span>
                                 <span>JavaScript</span>
                                 <span>Responsive</span>
                                 <span>Video Embeds</span>
                             </div>
-                            <div style="margin-top: 30px;">
-                                <a href="javascript:void(0)" class="btn btn-secondary">View Project 🚀</a>
+                            <div class="project-card-actions">
+                                <a href="/vimal-portfolio/" target="_blank" rel="noopener noreferrer" class="project-launch-link">
+                                    View Project &rarr;
+                                </a>
+                                <button type="button" class="project-inspect-btn" data-project-inspect="vimal">
+                                    Case Brief
+                                </button>
                             </div>
                         </div>
-                    </div>
-                    
-                    <!-- Project Card: CLAD Trainer -->
-                    <div class="member-card filter-item" data-tilt onclick="handleCardClick('/clad-trainer/')" style="cursor: pointer;">
-                        <div class="card-glow"></div>
-                        <div class="member-info" style="margin-top: 20px;">
-                            <span class="member-tag">LIVE</span>
-                            <h3 class="member-name">CLAD Trainer</h3>
-                            <h4 class="member-role">National Instruments Assessment Platform</h4>
-                            <div class="member-skills" style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px;">
+                    </article>
+
+                    <!-- Project 2: CLAD Trainer -->
+                    <article class="project-hub-card" data-proj-status="live">
+                        <div class="project-preview-banner tone-blue">
+                            <div class="project-card-top">
+                                <span class="project-status-badge live">
+                                    <span class="status-dot"></span> Live
+                                </span>
+                                <span class="project-domain-tag">Assessment Platform</span>
+                            </div>
+                            <div class="project-preview-mockup">
+                                <div class="mockup-bars">
+                                    <div class="mockup-bar w-70"></div>
+                                    <div class="mockup-bar w-45"></div>
+                                </div>
+                                <div class="mockup-pill-row">
+                                    <span class="mockup-pill">MQTT</span>
+                                    <span class="mockup-pill">Webhooks</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-card-body">
+                            <h2 class="project-title">CLAD Trainer</h2>
+                            <p class="project-subtitle">National Instruments Assessment Platform</p>
+                            <p class="project-summary">
+                                Interactive LabVIEW certification simulator powered by structured exam banks, real-time MQTT telemetry, and webhook scoring.
+                            </p>
+                            <div class="project-tags">
                                 <span>JavaScript</span>
                                 <span>JSON</span>
                                 <span>Real-time MQTT</span>
                                 <span>Webhooks</span>
                             </div>
-                            <div style="margin-top: 30px;">
-                                <a href="javascript:void(0)" class="btn btn-secondary">Enter Portal 🚀</a>
+                            <div class="project-card-actions">
+                                <a href="/clad-trainer/" target="_blank" rel="noopener noreferrer" class="project-launch-link">
+                                    Enter Portal &rarr;
+                                </a>
+                                <button type="button" class="project-inspect-btn" data-project-inspect="clad">
+                                    Case Brief
+                                </button>
                             </div>
                         </div>
-                    </div>
-                    
-                                        <!-- Project Card: Spark Tech Companion -->
-                    <div class="member-card filter-item" data-tilt onclick="handleCardClick('/spark-dashboard/')" style="cursor: pointer;">
-                        <div class="card-glow"></div>
-                        <div class="member-info" style="margin-top: 20px;">
-                            <span class="member-tag" style="background: rgba(234, 179, 8, 0.2) !important; color: #facc15 !important; border: 1px solid rgba(234, 179, 8, 0.4) !important;">TESTING STAGE</span>
-                            <h3 class="member-name">Spark Tech Companion</h3>
-                            <h4 class="member-role">Autonomous Campus Intelligence &amp; Automation Platform</h4>
-                            <div class="member-skills" style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px;">
+                    </article>
+
+                    <!-- Project 3: Spark Tech Companion -->
+                    <article class="project-hub-card" data-proj-status="testing">
+                        <div class="project-preview-banner tone-amber">
+                            <div class="project-card-top">
+                                <span class="project-status-badge testing">Testing Stage</span>
+                                <span class="project-domain-tag">Campus IoT</span>
+                            </div>
+                            <div class="project-preview-mockup">
+                                <div class="mockup-bars">
+                                    <div class="mockup-bar w-70"></div>
+                                    <div class="mockup-bar w-45"></div>
+                                </div>
+                                <div class="mockup-pill-row">
+                                    <span class="mockup-pill">React SPA</span>
+                                    <span class="mockup-pill">ESP32</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-card-body">
+                            <h2 class="project-title">Spark Tech Companion</h2>
+                            <p class="project-subtitle">Autonomous Campus Intelligence &amp; Automation Platform</p>
+                            <p class="project-summary">
+                                Unified React application integrating ESP32 campus IoT nodes, GTA drop-in workflows, and DPDP-compliant data controls.
+                            </p>
+                            <div class="project-tags">
                                 <span>React SPA</span>
                                 <span>IoT Nodes (ESP32)</span>
                                 <span>GTA Drop-In</span>
                                 <span>DPDP Compliance</span>
                             </div>
-                            <div style="margin-top: 30px;">
-                                <a href="javascript:void(0)" class="btn btn-secondary">Enter Portal &#10132;</a>
+                            <div class="project-card-actions">
+                                <a href="/spark-dashboard/" target="_blank" rel="noopener noreferrer" class="project-launch-link">
+                                    Enter Portal &rarr;
+                                </a>
+                                <button type="button" class="project-inspect-btn" data-project-inspect="companion">
+                                    Case Brief
+                                </button>
                             </div>
                         </div>
-                    </div>
+                    </article>
 
-                    <!-- Project Card: SparkDoc AI -->
-                    <div class="member-card filter-item" data-tilt onclick="handleCardClick('/sparkdoc-ai/')" style="cursor: pointer;">
-                        <div class="card-glow"></div>
-                        <div class="member-info" style="margin-top: 20px;">
-                            <span class="member-tag" style="background: rgba(234, 179, 8, 0.2) !important; color: #facc15 !important; border: 1px solid rgba(234, 179, 8, 0.4) !important;">STILL IN TESTING</span>
-                            <h3 class="member-name">SparkDoc AI</h3>
-                            <h4 class="member-role">Autonomous Enterprise Document &amp; Form Intelligence Engine</h4>
-                            <div class="member-skills" style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px;">
+                    <!-- Project 4: SparkDoc AI -->
+                    <article class="project-hub-card" data-proj-status="testing">
+                        <div class="project-preview-banner tone-violet">
+                            <div class="project-card-top">
+                                <span class="project-status-badge testing">Still in Testing</span>
+                                <span class="project-domain-tag">Enterprise AI</span>
+                            </div>
+                            <div class="project-preview-mockup">
+                                <div class="mockup-bars">
+                                    <div class="mockup-bar w-70"></div>
+                                    <div class="mockup-bar w-45"></div>
+                                </div>
+                                <div class="mockup-pill-row">
+                                    <span class="mockup-pill">Gemini AI</span>
+                                    <span class="mockup-pill">Deck Engine</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-card-body">
+                            <h2 class="project-title">SparkDoc AI</h2>
+                            <p class="project-subtitle">Autonomous Enterprise Document &amp; Form Intelligence Engine</p>
+                            <p class="project-summary">
+                                Multimodal Gemini workspace for autonomous form completion, SIH presentation generation, and smart document conversion workflows.
+                            </p>
+                            <div class="project-tags">
                                 <span>Gemini Multimodal</span>
                                 <span>Autonomous Forms</span>
                                 <span>SIH Deck Engine</span>
                                 <span>Studio &amp; Converters</span>
                             </div>
-                            <div style="margin-top: 30px;">
-                                <a href="javascript:void(0)" class="btn btn-secondary">Launch Suite ⚡</a>
+                            <div class="project-card-actions">
+                                <a href="/sparkdoc-ai/" target="_blank" rel="noopener noreferrer" class="project-launch-link">
+                                    Launch Suite &rarr;
+                                </a>
+                                <button type="button" class="project-inspect-btn" data-project-inspect="sparkdoc">
+                                    Case Brief
+                                </button>
                             </div>
                         </div>
-                    </div>
-                    
+                    </article>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- MASS SOUND EFFECTS (Synthesized Web Audio API) -->
-    <script>
-        // Use Web Audio API to create futuristic MASS sounds without external files
-        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-bottom footer-bottom-clean">
+                <p>&copy; 2026 SPARK R&amp;D LABS. Technically Strong. Practically Deployed.</p>
+                <a href="index.html" class="contact-link">&larr; Back to Home</a>
+            </div>
+        </div>
+    </footer>
 
-        function playHoverSound() {
-            if (audioCtx.state === 'suspended') audioCtx.resume();
-            
-            // Electronic swoosh sound
-            const osc = audioCtx.createOscillator();
-            const gainNode = audioCtx.createGain();
-            
-            osc.type = 'sawtooth';
-            // Start low, pitch up quickly
-            osc.frequency.setValueAtTime(100, audioCtx.currentTime);
-            osc.frequency.exponentialRampToValueAtTime(800, audioCtx.currentTime + 0.15);
-            
-            // Fade out
-            gainNode.gain.setValueAtTime(0.05, audioCtx.currentTime);
-            gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.15);
-            
-            osc.connect(gainNode);
-            gainNode.connect(audioCtx.destination);
-            
-            osc.start();
-            osc.stop(audioCtx.currentTime + 0.15);
-        }
+    <!-- Shared Interactive Modal & Toast -->
+    <div class="spark-modal-backdrop" id="sparkModalBackdrop" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="spark-modal">
+            <button type="button" class="spark-modal-close" id="sparkModalClose" aria-label="Close modal">&times;</button>
+            <div id="sparkModalBody"></div>
+        </div>
+    </div>
+    <div class="spark-toast" id="sparkToast" role="status" aria-live="polite"></div>
 
-        function playClickSound() {
-            if (audioCtx.state === 'suspended') audioCtx.resume();
-            
-            // Heavy Bass Drop / Sci-fi Thud
-            const osc = audioCtx.createOscillator();
-            const gainNode = audioCtx.createGain();
-            
-            osc.type = 'square';
-            // Start mid, pitch down aggressively
-            osc.frequency.setValueAtTime(150, audioCtx.currentTime);
-            osc.frequency.exponentialRampToValueAtTime(20, audioCtx.currentTime + 0.4);
-            
-            // Loud impact, then fade
-            gainNode.gain.setValueAtTime(0.3, audioCtx.currentTime);
-            gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.4);
-            
-            osc.connect(gainNode);
-            gainNode.connect(audioCtx.destination);
-            
-            osc.start();
-            osc.stop(audioCtx.currentTime + 0.4);
-        }
-
-        function playErrorSound() {
-            if (audioCtx.state === 'suspended') audioCtx.resume();
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(100, audioCtx.currentTime);
-            gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.2);
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start();
-            osc.stop(audioCtx.currentTime + 0.2);
-        }
-
-        function handleCardClick(url) {
-            // Play massive sound
-            playClickSound();
-            
-            // Trigger visual flash
-            const flash = document.getElementById('flashOverlay');
-            flash.style.opacity = '1';
-            
-            // Fade out flash
-            setTimeout(() => {
-                flash.style.opacity = '0';
-            }, 100);
-
-            // Wait for sound and flash, then redirect
-            setTimeout(() => {
-                window.open(url, '_blank');
-            }, 300);
-        }
-
-        // Attach hover sounds to interactive elements
-        document.addEventListener('DOMContentLoaded', () => {
-            const cards = document.querySelectorAll('.member-card');
-            cards.forEach(card => {
-                card.addEventListener('mouseenter', playHoverSound);
-            });
-            
-            const buttons = document.querySelectorAll('.btn-secondary');
-            buttons.forEach(btn => {
-                btn.addEventListener('mouseenter', playHoverSound);
-            });
-        });
-    </script>
-
-    <script src="script.js"></script>
+    <script src="script.js?v=5.0"></script>
 </body>
 </html>

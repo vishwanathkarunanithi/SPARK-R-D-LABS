@@ -3,77 +3,38 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SPARK R&D LABS ⚡ | Igniting Innovation, Engineering Reality</title>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; form-action 'self' https://api.web3forms.com; object-src 'none'; base-uri 'self';">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()">
+    <title>SPARK R&amp;D LABS | Igniting Innovation, Engineering Reality</title>
     <meta name="description" content="SPARK R&D LABS is an elite, decentralized 12-member engineering collective specializing in industrial-grade AI, IoT, Embedded Systems, PCB Design, Cloud Infrastructure, and Rapid Product Prototyping. Technically Strong. Practically Deployed.">
+    <link rel="icon" type="image/png" href="logo.png">
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Outfit:wght@100..900&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400..700&family=Outfit:wght@400..800&family=Space+Grotesk:wght@400..700&display=swap" rel="stylesheet">
     <!-- Main Style -->
-    <link rel="stylesheet" href="styles.css?v=2.5">
+    <link rel="stylesheet" href="styles.css?v=5.0">
 </head>
 <body>
 
-    <!-- Mouse Glowing Aura -->
-    <div class="mouse-glow" id="mouseGlow"></div>
-
-    <!-- Background Neural Grid & PCB Network Canvas -->
-    <canvas id="neuralCanvas"></canvas>
-
-    <!-- ==================== JARVIS LOADER OVERLAY ==================== -->
-    <div id="jarvisLoader" class="jarvis-preloader">
-        <div class="loader-bg-grid"></div>
-        <div class="loader-content">
-            <!-- Central Holographic Core -->
-            <div class="hologram-core">
-                <div class="core-ring outer"></div>
-                <div class="core-ring middle"></div>
-                <div class="core-ring inner"></div>
-                <div class="core-logo">⚡</div>
-            </div>
-            
-            <div class="loader-telemetry">
-                <h1 class="loader-brand">SPARK R&D LABS</h1>
-                <div class="loader-progress-container">
-                    <div class="loader-progress-bar" id="loaderBar"></div>
-                </div>
-                <div class="loader-stats">
-                    <span class="telemetry-percentage" id="loaderPercent">00%</span>
-                    <span class="telemetry-status" id="loaderStatus">INITIALIZING CORE MATRIX...</span>
-                </div>
-                <div class="telemetry-console" id="loaderConsole">
-                    <!-- Logs dynamically appended by JS -->
-                </div>
-            </div>
-        </div>
-        <div class="loader-corner-borders">
-            <div class="corner-border top-left"></div>
-            <div class="corner-border top-right"></div>
-            <div class="corner-border bottom-left"></div>
-            <div class="corner-border bottom-right"></div>
-        </div>
-    </div>
+    <div class="bg-grid-pattern" aria-hidden="true"></div>
+    <div class="mouse-glow" id="mouseGlow" aria-hidden="true"></div>
+    <canvas id="neuralCanvas" aria-hidden="true"></canvas>
 
     <!-- ==================== STICKY HEADER & NAVBAR ==================== -->
-    <header class="main-header">
+    <header class="main-header" id="mainHeader">
         <div class="header-container">
             <a href="#" class="logo-link">
-                <img src="logo.png" alt="SPARK Logo" class="logo-img">
+                <img src="logo.png" alt="SPARK R&amp;D LABS" class="logo-img">
                 <div class="logo-text">
                     <span class="brand-name">SPARK</span>
-                    <span class="brand-sub">R&D LABS</span>
+                    <span class="brand-sub">R&amp;D LABS</span>
                 </div>
             </a>
-            
-            <!-- Mobile Toggle -->
-            <button class="nav-toggle" id="navToggle" aria-label="Toggle Navigation">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </button>
 
-            <!-- Navigation Links -->
-            <nav class="main-nav" id="mainNav">
+            <nav class="main-nav" id="mainNav" aria-label="Primary Navigation">
                 <ul>
                     <li><a href="#about" class="nav-item">Brotherhood</a></li>
                     <li><a href="#org-structure" class="nav-item">Architecture</a></li>
@@ -85,158 +46,307 @@
                     <li><a href="#contact" class="btn-collab">Start Collaboration</a></li>
                 </ul>
             </nav>
+
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle Navigation" aria-expanded="false">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
         </div>
+        <div class="scroll-progress-bar" id="scrollProgress"></div>
     </header>
 
     <main>
         <!-- ==================== HERO SECTION ==================== -->
         <section class="hero-section" id="hero">
-            <div class="grid-overlay"></div>
             <div class="hero-container">
                 <div class="hero-content">
-                    <div class="badge-container">
-                        <span class="hero-badge">⚡ TECHNICALLY STRONG. PRACTICALLY DEPLOYED.</span>
+                    <div class="hero-eyebrow">
+                        <span class="status-dot"></span>
+                        <span>Technically Strong &bull; Practically Deployed</span>
                     </div>
-                    <h1 class="hero-title cyber-title" data-text="SPARK R&D LABS">SPARK R&D LABS</h1>
-                    
+
+                    <h1 class="hero-title">SPARK R&amp;D LABS</h1>
                     <h2 class="hero-tagline">"Igniting Innovation, Engineering Reality."</h2>
-                    
+
                     <p class="hero-description">
                         An elite 12-member engineering collective specializing in industrial-grade AI, IoT, Embedded Systems, PCB Design, Cloud Infrastructure, Industrial Product Development, and Rapid Prototyping. We build battle-tested solutions for the world's most challenging requirements.
                     </p>
-                    
-                    <div class="hero-actions">
-                        <a href="#org-structure" class="btn btn-primary glow-blue">Explore Our Team</a>
-                        <a href="projects.html" class="btn btn-secondary">View Projects</a>
-                    </div>
-                </div><!-- end hero-content -->
 
-                <!-- RIGHT: Premium Logo Showcase -->
-                <div class="hero-logo-showcase">
-                    <div class="hero-logo-orbit">
-                        <div class="orbit-ring orbit-1"></div>
-                        <div class="orbit-ring orbit-2"></div>
-                        <div class="orbit-ring orbit-3"></div>
-                        <div class="hero-logo-frame">
-                            <div class="logo-frame-glow"></div>
-                            <img src="logo.png" alt="SPARK R&D Labs" class="hero-logo-big">
-                        </div>
-                        <div class="orbit-dot dot-1"></div>
-                        <div class="orbit-dot dot-2"></div>
+                    <div class="hero-actions">
+                        <a href="#org-structure" class="btn btn-primary">Explore Our Team</a>
+                        <a href="projects.html" class="btn btn-secondary">View Projects &rarr;</a>
                     </div>
-                    <p class="hero-logo-label">SPARK_LABS.INIT &#10003;</p>
                 </div>
 
-            </div><!-- end hero-container -->
+                <!-- Clean Executive Brand Medallion -->
+                <div class="hero-brand-showcase">
+                    <div class="hero-medallion-card" data-tilt>
+                        <div class="hero-logo-ring">
+                            <img src="logo.png" alt="SPARK R&amp;D Labs Emblem" class="hero-logo-big">
+                        </div>
+                        <div class="hero-pillars-strip">
+                            <span class="pillar-pill">Simulation</span>
+                            <span class="pillar-pill">Architecture</span>
+                            <span class="pillar-pill">Rendering</span>
+                            <span class="pillar-pill">Knowledge</span>
+                            <span class="pillar-pill">Prototyping</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
             <div class="hero-stats-row">
                 <div class="hero-stats-grid">
-                    <div class="stat-card" data-tilt>
-                        <div class="stat-glow blue"></div>
+                    <div class="stat-card">
                         <div class="stat-number">12</div>
-                        <div class="stat-label">Engineers & Inventors</div>
+                        <div class="stat-label">Engineers &amp; Inventors</div>
                     </div>
-                    <div class="stat-card" data-tilt>
-                        <div class="stat-glow cyan"></div>
+                    <div class="stat-card">
                         <div class="stat-number">06</div>
                         <div class="stat-label">Technical Domains</div>
                     </div>
-                    <div class="stat-card" data-tilt>
-                        <div class="stat-glow orange"></div>
+                    <div class="stat-card">
                         <div class="stat-number">100%</div>
                         <div class="stat-label">Startup Innovation Rate</div>
                     </div>
-                    <div class="stat-card" data-tilt>
-                        <div class="stat-glow purple"></div>
+                    <div class="stat-card">
                         <div class="stat-number">Commercial</div>
                         <div class="stat-label">Industrial-Grade Solutions</div>
-                    </div>
-                </div>
-            </div><!-- end stats-row -->
-            
-            <!-- Scroll Indicator -->
-            <a href="#about" class="scroll-down-indicator" aria-label="Scroll Down">
-                <div class="mouse-icon">
-                    <div class="wheel"></div>
-                </div>
-                <div class="arrow-container">
-                    <span class="arrow-down"></span>
-                </div>
-            </a>
-        </section>
-
-        <!-- ==================== ABOUT SECTION ==================== -->
-        <section class="about-section" id="about">
-            <div class="container">
-                <div class="section-header center">
-                    <span class="section-subtitle">THE CORE MISSION</span>
-                    <h2 class="section-title">The SPARK Brotherhood</h2>
-                    <div class="section-divider"></div>
-                </div>
-                
-                <div class="about-grid">
-                    <div class="about-text-content">
-                        <p class="lead-text">
-                            SPARK R&D LABS is a decentralized engineering innovation collective where every member contributes specialized, multi-disciplinary expertise toward transforming complex ideas into deployable industrial products.
-                        </p>
-                        <p class="body-text">
-                            Unlike traditional corporate R&D, we operate as a tight-knit brotherhood of engineers. Our approach integrates state-of-the-art AI networks, embedded microcontroller logic, custom PCB architecture, cloud orchestrations, and robust mechanical structures. We develop commercial technology from scratch with speed, engineering discipline, and practical validation.
-                        </p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- ==================== TEAM ARCHITECTURE NODE VISUALIZATION ==================== -->
+        <!-- ==================== ABOUT SECTION ==================== -->
+        <section class="about-section" id="about">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">The Core Mission</span>
+                    <h2 class="section-title">The SPARK Brotherhood</h2>
+                </div>
+
+                <div class="about-grid">
+                    <div class="about-text-content">
+                        <p class="lead-text">
+                            SPARK R&amp;D LABS is a decentralized engineering innovation collective where every member contributes specialized, multi-disciplinary expertise toward transforming complex ideas into deployable industrial products.
+                        </p>
+                        <p class="body-text">
+                            Unlike traditional corporate R&amp;D, we operate as a tight-knit brotherhood of engineers. Our approach integrates state-of-the-art AI networks, embedded microcontroller logic, custom PCB architecture, cloud orchestrations, and robust mechanical structures. We develop commercial technology from scratch with speed, engineering discipline, and practical validation.
+                        </p>
+                        <div class="about-metrics-strip">
+                            <span class="about-chip">4 Integrated Divisions</span>
+                            <span class="about-chip">Hardware-to-Cloud Co-Design</span>
+                            <span class="about-chip">NDA-Protected Prototyping</span>
+                        </div>
+                    </div>
+
+                    <div class="about-principles">
+                        <div class="principle-card">
+                            <div class="principle-icon">
+                                <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                            </div>
+                            <div class="principle-details">
+                                <h3>Multidisciplinary Co-Design</h3>
+                                <p>AI engineers, PCB designers, CAD specialists, and cloud architects iterate together from day one.</p>
+                            </div>
+                        </div>
+                        <div class="principle-card">
+                            <div class="principle-icon">
+                                <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                            </div>
+                            <div class="principle-details">
+                                <h3>Bench-to-Field Validation</h3>
+                                <p>Every system undergoes oscilloscope diagnostics, thermal load testing, and real-world calibration prior to delivery.</p>
+                            </div>
+                        </div>
+                        <div class="principle-card">
+                            <div class="principle-icon">
+                                <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                            </div>
+                            <div class="principle-details">
+                                <h3>Commercial Readiness</h3>
+                                <p>Direct progression from functional prototypes to multi-layer Altium PCBs, production CAD, and cloud dashboards.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SYSTEMS ARCHITECTURE ==================== -->
         <section class="org-section" id="org-structure">
             <div class="container">
                 <div class="section-header center">
-                    <span class="section-subtitle">ORGANIZATIONAL ARCHITECTURE</span>
-                    <h2 class="section-title">Systems Architecture & Connections</h2>
-                    <div class="section-divider"></div>
+                    <span class="section-subtitle">Organizational Architecture</span>
+                    <h2 class="section-title">Systems Architecture &amp; Connections</h2>
                     <p class="section-desc">
-                        Our 12-member collective is organized into 4 specialized technical divisions, each contributing unique expertise toward building commercial-grade solutions.
+                        Our 12-member collective is organized into 4 specialized technical divisions. Select a division to filter the team or click any engineer to view their profile.
                     </p>
                 </div>
-                <!-- Visual Org Chart Grid -->
-                <div class="org-visual-grid">
 
-                    <!-- Division: AI & Systems -->
-                    <div class="org-division-column">
-                        <div class="org-division-header div-ai">
-                            <span class="div-icon">&#x1F916;</span>
-                            <h3 class="div-title">AI &amp; Systems</h3>
-                            <span class="div-count">2 Members</span>
+                <div class="org-architecture-shell">
+                    <div class="org-toolbar">
+                        <div class="org-toolbar-status">
+                            <span class="status-dot"></span>
+                            <span>Active View: <strong id="activeArchLabel">All 4 Engineering Divisions (12 Engineers)</strong></span>
                         </div>
+                        <button type="button" class="btn-step" id="resetArchBtn">View All Divisions</button>
                     </div>
 
-                    <!-- Division: Software & Cloud -->
-                    <div class="org-division-column">
-                        <div class="org-division-header div-software">
-                            <span class="div-icon">&#x2601;&#xFE0F;</span>
-                            <h3 class="div-title">Software &amp; Cloud</h3>
-                            <span class="div-count">3 Members</span>
+                    <div class="org-visual-grid">
+                        <!-- Division 1: AI & Systems -->
+                        <div class="org-division-column" data-division="ai">
+                            <div class="org-division-header div-ai">
+                                <div class="org-div-title-wrap">
+                                    <span class="div-dot"></span>
+                                    <h3 class="div-title">AI &amp; Systems</h3>
+                                </div>
+                                <span class="div-count">2 Members</span>
+                            </div>
+                            <div class="org-member-list">
+                                <button type="button" class="org-member-chip" data-member-id="01_AI">
+                                    <img src="Bhomik S.jpeg" alt="Siddagunta Bhoumik Reddy" class="org-member-photo">
+                                    <div class="org-member-info">
+                                        <span class="org-member-name">Siddagunta Bhoumik Reddy</span>
+                                        <span class="org-member-role">Division Lead &amp; AI Integrator</span>
+                                    </div>
+                                </button>
+                                <button type="button" class="org-member-chip" data-member-id="02_AI">
+                                    <img src="Bhuvaneshwaran R.jpeg" alt="Bhuvaneswaran R" class="org-member-photo">
+                                    <div class="org-member-info">
+                                        <span class="org-member-name">Bhuvaneswaran R</span>
+                                        <span class="org-member-role">Project Strategy &amp; Architecture</span>
+                                    </div>
+                                </button>
+                            </div>
+                            <div class="org-div-footer">
+                                <span>Edge Vision &amp; Pipelines</span>
+                                <span>Filter &rarr;</span>
+                            </div>
+                        </div>
+
+                        <!-- Division 2: Software & Cloud -->
+                        <div class="org-division-column" data-division="software">
+                            <div class="org-division-header div-software">
+                                <div class="org-div-title-wrap">
+                                    <span class="div-dot"></span>
+                                    <h3 class="div-title">Software &amp; Cloud</h3>
+                                </div>
+                                <span class="div-count">3 Members</span>
+                            </div>
+                            <div class="org-member-list">
+                                <button type="button" class="org-member-chip" data-member-id="03_SW">
+                                    <img src="Bhanu Prakash P.jpeg" alt="Perivi Bhanuprakash" class="org-member-photo">
+                                    <div class="org-member-info">
+                                        <span class="org-member-name">Perivi Bhanuprakash</span>
+                                        <span class="org-member-role">Division Lead &amp; Backend</span>
+                                    </div>
+                                </button>
+                                <button type="button" class="org-member-chip" data-member-id="04_SW">
+                                    <img src="Santhosh Kumar R.jpeg" alt="Santhosh Kumar R" class="org-member-photo">
+                                    <div class="org-member-info">
+                                        <span class="org-member-name">Santhosh Kumar R</span>
+                                        <span class="org-member-role">Frontend &amp; Software Architect</span>
+                                    </div>
+                                </button>
+                                <button type="button" class="org-member-chip" data-member-id="05_SW">
+                                    <img src="Senthil Nathan.jpeg" alt="Senthil Nathan S" class="org-member-photo">
+                                    <div class="org-member-info">
+                                        <span class="org-member-name">Senthil Nathan S</span>
+                                        <span class="org-member-role">Full-Stack IoT &amp; Cloud</span>
+                                    </div>
+                                </button>
+                            </div>
+                            <div class="org-div-footer">
+                                <span>APIs, MQTT &amp; React</span>
+                                <span>Filter &rarr;</span>
+                            </div>
+                        </div>
+
+                        <!-- Division 3: Hardware & 3D -->
+                        <div class="org-division-column" data-division="hardware">
+                            <div class="org-division-header div-hardware">
+                                <div class="org-div-title-wrap">
+                                    <span class="div-dot"></span>
+                                    <h3 class="div-title">Hardware &amp; 3D</h3>
+                                </div>
+                                <span class="div-count">4 Members</span>
+                            </div>
+                            <div class="org-member-list">
+                                <button type="button" class="org-member-chip" data-member-id="06_HW">
+                                    <img src="Vishwanath Karunanithi.jpeg" alt="Vishwanath Karunanithi" class="org-member-photo">
+                                    <div class="org-member-info">
+                                        <span class="org-member-name">Vishwanath Karunanithi</span>
+                                        <span class="org-member-role">Division Lead, Debug &amp; 3D CAD</span>
+                                    </div>
+                                </button>
+                                <button type="button" class="org-member-chip" data-member-id="07_HW">
+                                    <img src="purushothaman k s.jpeg" alt="Purushothaman K.S" class="org-member-photo">
+                                    <div class="org-member-info">
+                                        <span class="org-member-name">Purushothaman K.S</span>
+                                        <span class="org-member-role">Prototyping &amp; Logic</span>
+                                    </div>
+                                </button>
+                                <button type="button" class="org-member-chip" data-member-id="08_HW">
+                                    <img src="Gurumoothy N.jpeg" alt="Gurumoorthy N" class="org-member-photo">
+                                    <div class="org-member-info">
+                                        <span class="org-member-name">Gurumoorthy N</span>
+                                        <span class="org-member-role">Firmware &amp; Assembly</span>
+                                    </div>
+                                </button>
+                                <button type="button" class="org-member-chip" data-member-id="09_HW">
+                                    <img src="Bharath velan S.jpeg" alt="Bharath Velan S" class="org-member-photo">
+                                    <div class="org-member-info">
+                                        <span class="org-member-name">Bharath Velan S</span>
+                                        <span class="org-member-role">Sensor Calibration &amp; Logic</span>
+                                    </div>
+                                </button>
+                            </div>
+                            <div class="org-div-footer">
+                                <span>CAD, Firmware &amp; Sensors</span>
+                                <span>Filter &rarr;</span>
+                            </div>
+                        </div>
+
+                        <!-- Division 4: EEE & Power -->
+                        <div class="org-division-column" data-division="eee">
+                            <div class="org-division-header div-eee">
+                                <div class="org-div-title-wrap">
+                                    <span class="div-dot"></span>
+                                    <h3 class="div-title">EEE &amp; Power</h3>
+                                </div>
+                                <span class="div-count">3 Members</span>
+                            </div>
+                            <div class="org-member-list">
+                                <button type="button" class="org-member-chip" data-member-id="10_EEE">
+                                    <img src="Leo Benedic A.jpeg" alt="Leo Benadict Arockiasamy" class="org-member-photo">
+                                    <div class="org-member-info">
+                                        <span class="org-member-name">Leo Benadict Arockiasamy</span>
+                                        <span class="org-member-role">Division Lead &amp; PCB Engineer</span>
+                                    </div>
+                                </button>
+                                <button type="button" class="org-member-chip" data-member-id="11_EEE">
+                                    <img src="Balaji M.jpeg" alt="Balaji M" class="org-member-photo">
+                                    <div class="org-member-info">
+                                        <span class="org-member-name">Balaji M</span>
+                                        <span class="org-member-role">Power Systems &amp; Schematics</span>
+                                    </div>
+                                </button>
+                                <button type="button" class="org-member-chip" data-member-id="12_EEE">
+                                    <img src="Rahul Ranjan S D.jpeg" alt="Rahul Ranjan Senthil Deepak" class="org-member-photo">
+                                    <div class="org-member-info">
+                                        <span class="org-member-name">Rahul Ranjan Senthil Deepak</span>
+                                        <span class="org-member-role">PCB Layout &amp; Sourcing</span>
+                                    </div>
+                                </button>
+                            </div>
+                            <div class="org-div-footer">
+                                <span>Altium, SMPS &amp; BOM</span>
+                                <span>Filter &rarr;</span>
+                            </div>
                         </div>
                     </div>
-
-                    <!-- Division: Hardware & 3D -->
-                    <div class="org-division-column">
-                        <div class="org-division-header div-hardware">
-                            <span class="div-icon">&#x2699;&#xFE0F;</span>
-                            <h3 class="div-title">Hardware &amp; 3D</h3>
-                            <span class="div-count">3 Members</span>
-                        </div>
-                    </div>
-
-                    <!-- Division: EEE & Power -->
-                    <div class="org-division-column">
-                        <div class="org-division-header div-eee">
-                            <span class="div-icon">&#x26A1;</span>
-                            <h3 class="div-title">EEE &amp; Power</h3>
-                            <span class="div-count">3 Members</span>
-                        </div>
-                    </div>
-
                 </div>
             </div>
         </section>
@@ -246,347 +356,337 @@
             <div class="container">
                 <div class="section-header">
                     <div class="header-left">
-                        <span class="section-subtitle">THE COLLECTIVE</span>
+                        <span class="section-subtitle">The Collective</span>
                         <h2 class="section-title">Meet the 12 Brothers</h2>
                     </div>
-                    <div class="header-right">
-                        <!-- Division Filter Controls -->
+                    <div class="team-controls-bar">
+                        <div class="team-search-row">
+                            <input type="search" id="teamSearchInput" class="team-search-input" placeholder="Search by name, skill, or role..." aria-label="Search team members">
+                            <span class="team-count-pill" id="teamCountDisplay">12 / 12 Engineers</span>
+                        </div>
                         <div class="filter-controls">
-                            <button class="filter-btn active" data-filter="all">All Engineers</button>
-                            <button class="filter-btn" data-filter="ai">AI / Systems</button>
-                            <button class="filter-btn" data-filter="software">Software / IoT</button>
-                            <button class="filter-btn" data-filter="hardware">Hardware / 3D</button>
-                            <button class="filter-btn" data-filter="eee">PCB / Power</button>
+                            <button type="button" class="filter-btn active" data-filter="all">All Engineers</button>
+                            <button type="button" class="filter-btn" data-filter="ai">AI / Systems</button>
+                            <button type="button" class="filter-btn" data-filter="software">Software / IoT</button>
+                            <button type="button" class="filter-btn" data-filter="hardware">Hardware / 3D</button>
+                            <button type="button" class="filter-btn" data-filter="eee">PCB / Power</button>
+                            <button type="button" class="filter-btn" data-filter="marketing">Outreach</button>
                         </div>
                     </div>
                 </div>
 
                 <div class="team-grid" id="teamGrid">
-                    <!-- Member 1: Bhoumik S -->
-                    <div class="member-card filter-item" data-division="ai" data-tilt>
-                        <div class="card-glow blue"></div>
-                        <div class="avatar-wrapper">
-                            <div class="circular-glow border-blue"></div>
-                            <div class="hologram-overlay"></div>
+                    <!-- Member 1 -->
+                    <article class="member-card filter-item" data-member-id="01_AI" data-division="ai">
+                        <div class="avatar-wrapper ring-ai">
                             <div class="avatar-silhouette">
-                                <span class="telemetry-id">ID: 01_AI</span>
-                                <img src="Bhomik S.jpeg" alt="Bhoumik S" class="member-photo">
+                                <img src="Bhomik S.jpeg" alt="Siddagunta Bhoumik Reddy" class="member-photo">
                             </div>
                         </div>
                         <div class="member-info">
-                            <span class="member-tag tag-blue">SYSTEMS & AI</span>
+                            <span class="member-tag tag-blue">Systems &amp; AI</span>
                             <h3 class="member-name">Siddagunta Bhoumik Reddy</h3>
-                            <h4 class="member-role">Division Lead & AI Integrator</h4>
+                            <h4 class="member-role">Division Lead &amp; AI Integrator</h4>
                             <div class="member-skills">
                                 <span>Deep Learning</span>
                                 <span>Computer Vision</span>
                                 <span>PyTorch</span>
                                 <span>Edge AI</span>
                             </div>
-                            <div class="member-socials">
-                                <a href="https://www.linkedin.com/in/bhoumikreddy" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
-                                <a href="#" aria-label="GitHub"><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg></a>
+                            <div class="member-card-footer">
+                                <div class="member-socials">
+                                    <a href="https://www.linkedin.com/in/bhoumikreddy" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+                                </div>
+                                <button type="button" class="btn-dossier" data-dossier="01_AI">View Profile</button>
                             </div>
                         </div>
-                    </div>
+                    </article>
 
-                    <!-- Member 2: Bhuvaneshwaran R -->
-                    <div class="member-card filter-item" data-division="ai" data-tilt>
-                        <div class="card-glow blue"></div>
-                        <div class="avatar-wrapper">
-                            <div class="circular-glow border-blue"></div>
-                            <div class="hologram-overlay"></div>
+                    <!-- Member 2 -->
+                    <article class="member-card filter-item" data-member-id="02_AI" data-division="ai">
+                        <div class="avatar-wrapper ring-ai">
                             <div class="avatar-silhouette">
-                                <span class="telemetry-id">ID: 02_AI</span>
-                                <img src="Bhuvaneshwaran R.jpeg" alt="Bhuvaneshwaran R" class="member-photo">
+                                <img src="Bhuvaneshwaran R.jpeg" alt="Bhuvaneswaran R" class="member-photo">
                             </div>
                         </div>
                         <div class="member-info">
-                            <span class="member-tag tag-blue">SYSTEMS & AI</span>
+                            <span class="member-tag tag-blue">Systems &amp; AI</span>
                             <h3 class="member-name">Bhuvaneswaran R</h3>
-                            <h4 class="member-role">Project Strategy & Architecture</h4>
+                            <h4 class="member-role">Project Strategy &amp; Architecture</h4>
                             <div class="member-skills">
                                 <span>Systems Engineering</span>
                                 <span>AI Pipelines</span>
                                 <span>Product Scoping</span>
-                                <span>Strategic R&D</span>
+                                <span>Strategic R&amp;D</span>
                             </div>
-                            <div class="member-socials">
-                                <a href="https://www.linkedin.com/in/bhuvaneswaran-r-263a40325?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+                            <div class="member-card-footer">
+                                <div class="member-socials">
+                                    <a href="https://www.linkedin.com/in/bhuvaneswaran-r-263a40325?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+                                </div>
+                                <button type="button" class="btn-dossier" data-dossier="02_AI">View Profile</button>
                             </div>
                         </div>
-                    </div>
+                    </article>
 
-                    <!-- Member 3: Bhanu Prakash P -->
-                    <div class="member-card filter-item" data-division="software" data-tilt>
-                        <div class="card-glow cyan"></div>
-                        <div class="avatar-wrapper">
-                            <div class="circular-glow border-cyan"></div>
-                            <div class="hologram-overlay"></div>
+                    <!-- Member 3 -->
+                    <article class="member-card filter-item" data-member-id="03_SW" data-division="software">
+                        <div class="avatar-wrapper ring-sw">
                             <div class="avatar-silhouette">
-                                <span class="telemetry-id">ID: 03_SW</span>
-                                <img src="Bhanu Prakash P.jpeg" alt="Bhanu Prakash P" class="member-photo">
+                                <img src="Bhanu Prakash P.jpeg" alt="Perivi Bhanuprakash" class="member-photo">
                             </div>
                         </div>
                         <div class="member-info">
-                            <span class="member-tag tag-cyan">SOFTWARE & CLOUD</span>
-                            <h3 class="member-name">Perivi Bhanuprakash </h3>
-                            <h4 class="member-role">Division Lead & Backend Architecture</h4>
+                            <span class="member-tag tag-cyan">Software &amp; Cloud</span>
+                            <h3 class="member-name">Perivi Bhanuprakash</h3>
+                            <h4 class="member-role">Division Lead &amp; Backend Architecture</h4>
                             <div class="member-skills">
                                 <span>API Design</span>
                                 <span>Cloud Orchestration</span>
                                 <span>Database Engine</span>
                                 <span>Scalability</span>
                             </div>
-                            <div class="member-socials">
-                                <a href="https://www.linkedin.com/in/perivibhanuprakash?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+                            <div class="member-card-footer">
+                                <div class="member-socials">
+                                    <a href="https://www.linkedin.com/in/perivibhanuprakash?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+                                </div>
+                                <button type="button" class="btn-dossier" data-dossier="03_SW">View Profile</button>
                             </div>
                         </div>
-                    </div>
+                    </article>
 
-                    <!-- Member 4: Santhosh Kumar R -->
-                    <div class="member-card filter-item" data-division="software" data-tilt>
-                        <div class="card-glow cyan"></div>
-                        <div class="avatar-wrapper">
-                            <div class="circular-glow border-cyan"></div>
-                            <div class="hologram-overlay"></div>
+                    <!-- Member 4 -->
+                    <article class="member-card filter-item" data-member-id="04_SW" data-division="software">
+                        <div class="avatar-wrapper ring-sw">
                             <div class="avatar-silhouette">
-                                <span class="telemetry-id">ID: 04_SW</span>
                                 <img src="Santhosh Kumar R.jpeg" alt="Santhosh Kumar R" class="member-photo">
                             </div>
                         </div>
                         <div class="member-info">
-                            <span class="member-tag tag-cyan">SOFTWARE & CLOUD</span>
+                            <span class="member-tag tag-cyan">Software &amp; Cloud</span>
                             <h3 class="member-name">Santhosh Kumar R</h3>
-                            <h4 class="member-role">Frontend & Software Architect</h4>
+                            <h4 class="member-role">Frontend &amp; Software Architect</h4>
                             <div class="member-skills">
                                 <span>UX Engineering</span>
                                 <span>React/Next.js</span>
                                 <span>Motion Design</span>
                                 <span>Web Performance</span>
                             </div>
-                            <div class="member-socials">
-                                <a href="https://www.linkedin.com/in/santhosh-kumar-r-dev?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+                            <div class="member-card-footer">
+                                <div class="member-socials">
+                                    <a href="https://www.linkedin.com/in/santhosh-kumar-r-dev?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+                                </div>
+                                <button type="button" class="btn-dossier" data-dossier="04_SW">View Profile</button>
                             </div>
                         </div>
-                    </div>
+                    </article>
 
-                    <!-- Member 5: Senthil Nathan S -->
-                    <div class="member-card filter-item" data-division="software" data-tilt>
-                        <div class="card-glow cyan"></div>
-                        <div class="avatar-wrapper">
-                            <div class="circular-glow border-cyan"></div>
-                            <div class="hologram-overlay"></div>
+                    <!-- Member 5 -->
+                    <article class="member-card filter-item" data-member-id="05_SW" data-division="software">
+                        <div class="avatar-wrapper ring-sw">
                             <div class="avatar-silhouette">
-                                <span class="telemetry-id">ID: 05_SW</span>
                                 <img src="Senthil Nathan.jpeg" alt="Senthil Nathan S" class="member-photo">
                             </div>
                         </div>
                         <div class="member-info">
-                            <span class="member-tag tag-cyan">SOFTWARE & CLOUD</span>
+                            <span class="member-tag tag-cyan">Software &amp; Cloud</span>
                             <h3 class="member-name">Senthil Nathan S</h3>
-                            <h4 class="member-role">Full-Stack IoT & Cloud Engineer</h4>
+                            <h4 class="member-role">Full-Stack IoT &amp; Cloud Engineer</h4>
                             <div class="member-skills">
                                 <span>IoT Telemetry</span>
                                 <span>Node.js / MQTT</span>
                                 <span>Cloud Integration</span>
                                 <span>Firmware Bridge</span>
                             </div>
-                            <div class="member-socials">
-                                <a href="https://www.linkedin.com/in/senthil-nathan-s-70785b313?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+                            <div class="member-card-footer">
+                                <div class="member-socials">
+                                    <a href="https://www.linkedin.com/in/senthil-nathan-s-70785b313?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+                                </div>
+                                <button type="button" class="btn-dossier" data-dossier="05_SW">View Profile</button>
                             </div>
                         </div>
-                    </div>
+                    </article>
 
-                    <!-- Member 6: Vishwanath Karunanithi -->
-                    <div class="member-card filter-item" data-division="hardware marketing" data-tilt>
-                        <div class="card-glow orange"></div>
-                        <div class="avatar-wrapper">
-                            <div class="circular-glow border-orange"></div>
-                            <div class="hologram-overlay"></div>
+                    <!-- Member 6 -->
+                    <article class="member-card filter-item" data-member-id="06_HW" data-division="hardware marketing">
+                        <div class="avatar-wrapper ring-hw">
                             <div class="avatar-silhouette">
-                                <span class="telemetry-id">ID: 06_HW</span>
                                 <img src="Vishwanath Karunanithi.jpeg" alt="Vishwanath Karunanithi" class="member-photo">
                             </div>
                         </div>
                         <div class="member-info">
-                            <span class="member-tag tag-orange">HARDWARE & 3D</span>
+                            <span class="member-tag tag-orange">Hardware &amp; 3D</span>
                             <h3 class="member-name">Vishwanath Karunanithi</h3>
-                            <h4 class="member-role">Division Lead, Debugging & 3D Design</h4>
+                            <h4 class="member-role">Division Lead, Debugging &amp; 3D Design</h4>
                             <div class="member-skills">
                                 <span>3D CAD Modelling</span>
                                 <span>Thermal Design</span>
                                 <span>Debug Diagnostics</span>
                                 <span>Growth / Outreach</span>
                             </div>
-                            <div class="member-socials">
-                                <a href="https://www.linkedin.com/in/vishwanath-karunanithi-087b62308/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+                            <div class="member-card-footer">
+                                <div class="member-socials">
+                                    <a href="https://www.linkedin.com/in/vishwanath-karunanithi-087b62308/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+                                </div>
+                                <button type="button" class="btn-dossier" data-dossier="06_HW">View Profile</button>
                             </div>
                         </div>
-                    </div>
+                    </article>
 
-                    <!-- Member 7: Purushothaman K.S -->
-                    <div class="member-card filter-item" data-division="hardware" data-tilt>
-                        <div class="card-glow orange"></div>
-                        <div class="avatar-wrapper">
-                            <div class="circular-glow border-orange"></div>
-                            <div class="hologram-overlay"></div>
+                    <!-- Member 7 -->
+                    <article class="member-card filter-item" data-member-id="07_HW" data-division="hardware">
+                        <div class="avatar-wrapper ring-hw">
                             <div class="avatar-silhouette">
-                                <span class="telemetry-id">ID: 07_HW</span>
                                 <img src="purushothaman k s.jpeg" alt="Purushothaman K.S" class="member-photo">
                             </div>
                         </div>
                         <div class="member-info">
-                            <span class="member-tag tag-orange">HARDWARE & 3D</span>
+                            <span class="member-tag tag-orange">Hardware &amp; 3D</span>
                             <h3 class="member-name">Purushothaman K.S</h3>
-                            <h4 class="member-role">Prototyping & Breadboard Logic</h4>
+                            <h4 class="member-role">Prototyping &amp; Breadboard Logic</h4>
                             <div class="member-skills">
                                 <span>Logic Probing</span>
                                 <span>Circuit Layouts</span>
                                 <span>Embedded Prototyping</span>
                                 <span>Hardware Validation</span>
                             </div>
-                            <div class="member-socials">
-                                <a href="https://www.linkedin.com/in/k-s-purushothaman-94a246382?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+                            <div class="member-card-footer">
+                                <div class="member-socials">
+                                    <a href="https://www.linkedin.com/in/k-s-purushothaman-94a246382?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+                                </div>
+                                <button type="button" class="btn-dossier" data-dossier="07_HW">View Profile</button>
                             </div>
                         </div>
-                    </div>
+                    </article>
 
-                    <!-- Member 8: Gurumoorthy N -->
-                    <div class="member-card filter-item" data-division="hardware" data-tilt>
-                        <div class="card-glow orange"></div>
-                        <div class="avatar-wrapper">
-                            <div class="circular-glow border-orange"></div>
-                            <div class="hologram-overlay"></div>
+                    <!-- Member 8 -->
+                    <article class="member-card filter-item" data-member-id="08_HW" data-division="hardware">
+                        <div class="avatar-wrapper ring-hw">
                             <div class="avatar-silhouette">
-                                <span class="telemetry-id">ID: 08_HW</span>
                                 <img src="Gurumoothy N.jpeg" alt="Gurumoorthy N" class="member-photo">
                             </div>
                         </div>
                         <div class="member-info">
-                            <span class="member-tag tag-orange">HARDWARE & 3D</span>
+                            <span class="member-tag tag-orange">Hardware &amp; 3D</span>
                             <h3 class="member-name">Gurumoorthy N</h3>
-                            <h4 class="member-role">Firmware Integration & Assembly</h4>
+                            <h4 class="member-role">Firmware Integration &amp; Assembly</h4>
                             <div class="member-skills">
                                 <span>C/C++ Bare-Metal</span>
                                 <span>Hardware Enclosures</span>
                                 <span>Soldering Precision</span>
                                 <span>Device Bootstraps</span>
                             </div>
-                            <div class="member-socials">
-                                <a href="https://www.linkedin.com/in/gurumoorthy-n-7a2431341?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+                            <div class="member-card-footer">
+                                <div class="member-socials">
+                                    <a href="https://www.linkedin.com/in/gurumoorthy-n-7a2431341?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+                                </div>
+                                <button type="button" class="btn-dossier" data-dossier="08_HW">View Profile</button>
                             </div>
                         </div>
-                    </div>
+                    </article>
 
-                    <!-- Member 9: Bharath Velan S -->
-                    <div class="member-card filter-item" data-division="hardware marketing" data-tilt>
-                        <div class="card-glow orange"></div>
-                        <div class="avatar-wrapper">
-                            <div class="circular-glow border-orange"></div>
-                            <div class="hologram-overlay"></div>
+                    <!-- Member 9 -->
+                    <article class="member-card filter-item" data-member-id="09_HW" data-division="hardware marketing">
+                        <div class="avatar-wrapper ring-hw">
                             <div class="avatar-silhouette">
-                                <span class="telemetry-id">ID: 09_HW</span>
                                 <img src="Bharath velan S.jpeg" alt="Bharath Velan S" class="member-photo">
                             </div>
                         </div>
                         <div class="member-info">
-                            <span class="member-tag tag-orange">HARDWARE & 3D</span>
+                            <span class="member-tag tag-orange">Hardware &amp; 3D</span>
                             <h3 class="member-name">Bharath Velan S</h3>
-                            <h4 class="member-role">Sensor Calibration & Hardware Logic</h4>
+                            <h4 class="member-role">Sensor Calibration &amp; Hardware Logic</h4>
                             <div class="member-skills">
                                 <span>Signal Conditioning</span>
                                 <span>Calibrations</span>
                                 <span>Sensor Fusion</span>
                                 <span>Market Outreach</span>
                             </div>
-                            <div class="member-socials">
-                                <a href="https://www.linkedin.com/in/bharathvelans?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+                            <div class="member-card-footer">
+                                <div class="member-socials">
+                                    <a href="https://www.linkedin.com/in/bharathvelans?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+                                </div>
+                                <button type="button" class="btn-dossier" data-dossier="09_HW">View Profile</button>
                             </div>
                         </div>
-                    </div>
+                    </article>
 
-                    <!-- Member 10: Leo Benedict A -->
-                    <div class="member-card filter-item" data-division="eee marketing" data-tilt>
-                        <div class="card-glow purple"></div>
-                        <div class="avatar-wrapper">
-                            <div class="circular-glow border-purple"></div>
-                            <div class="hologram-overlay"></div>
+                    <!-- Member 10 -->
+                    <article class="member-card filter-item" data-member-id="10_EEE" data-division="eee marketing">
+                        <div class="avatar-wrapper ring-eee">
                             <div class="avatar-silhouette">
-                                <span class="telemetry-id">ID: 10_EEE</span>
-                                <img src="Leo Benedic A.jpeg" alt="Leo Benedict A" class="member-photo">
+                                <img src="Leo Benedic A.jpeg" alt="Leo Benadict Arockiasamy" class="member-photo">
                             </div>
                         </div>
                         <div class="member-info">
-                            <span class="member-tag tag-purple">EEE & PCB CORE</span>
+                            <span class="member-tag tag-purple">EEE &amp; PCB Core</span>
                             <h3 class="member-name">Leo Benadict Arockiasamy</h3>
-                            <h4 class="member-role">Division Lead & PCB Engineer</h4>
+                            <h4 class="member-role">Division Lead &amp; PCB Engineer</h4>
                             <div class="member-skills">
-                                <span>High-Speed routing</span>
+                                <span>High-Speed Routing</span>
                                 <span>Altium / KiCad</span>
                                 <span>Multi-Layer PCB</span>
                                 <span>LinkedIn Brand</span>
                             </div>
-                            <div class="member-socials">
-                                <a href="https://www.linkedin.com/in/leo-benadict-arockiasamy-403596343/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+                            <div class="member-card-footer">
+                                <div class="member-socials">
+                                    <a href="https://www.linkedin.com/in/leo-benadict-arockiasamy-403596343/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+                                </div>
+                                <button type="button" class="btn-dossier" data-dossier="10_EEE">View Profile</button>
                             </div>
                         </div>
-                    </div>
+                    </article>
 
-                    <!-- Member 11: Balaji M -->
-                    <div class="member-card filter-item" data-division="eee" data-tilt>
-                        <div class="card-glow purple"></div>
-                        <div class="avatar-wrapper">
-                            <div class="circular-glow border-purple"></div>
-                            <div class="hologram-overlay"></div>
+                    <!-- Member 11 -->
+                    <article class="member-card filter-item" data-member-id="11_EEE" data-division="eee">
+                        <div class="avatar-wrapper ring-eee">
                             <div class="avatar-silhouette">
-                                <span class="telemetry-id">ID: 11_EEE</span>
                                 <img src="Balaji M.jpeg" alt="Balaji M" class="member-photo">
                             </div>
                         </div>
                         <div class="member-info">
-                            <span class="member-tag tag-purple">EEE & PCB CORE</span>
+                            <span class="member-tag tag-purple">EEE &amp; PCB Core</span>
                             <h3 class="member-name">Balaji M</h3>
-                            <h4 class="member-role">Power Systems & Schematic Layout</h4>
+                            <h4 class="member-role">Power Systems &amp; Schematic Layout</h4>
                             <div class="member-skills">
                                 <span>SMPS Design</span>
                                 <span>Power Regulation</span>
                                 <span>EMI Mitigation</span>
                                 <span>Component Spec</span>
                             </div>
-                            <div class="member-socials">
-                                <a href="https://www.linkedin.com/in/balaji-m-131651277/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+                            <div class="member-card-footer">
+                                <div class="member-socials">
+                                    <a href="https://www.linkedin.com/in/balaji-m-131651277/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+                                </div>
+                                <button type="button" class="btn-dossier" data-dossier="11_EEE">View Profile</button>
                             </div>
                         </div>
-                    </div>
+                    </article>
 
-                    <!-- Member 12: Rahul Ranjan Senthil Deepak -->
-                    <div class="member-card filter-item" data-division="eee marketing" data-tilt>
-                        <div class="card-glow purple"></div>
-                        <div class="avatar-wrapper">
-                            <div class="circular-glow border-purple"></div>
-                            <div class="hologram-overlay"></div>
+                    <!-- Member 12 -->
+                    <article class="member-card filter-item" data-member-id="12_EEE" data-division="eee marketing">
+                        <div class="avatar-wrapper ring-eee">
                             <div class="avatar-silhouette">
-                                <span class="telemetry-id">ID: 12_EEE</span>
-                                <img src="Rahul Ranjan S D.jpeg" alt="Rahul Ranjan S. D." class="member-photo">
+                                <img src="Rahul Ranjan S D.jpeg" alt="Rahul Ranjan Senthil Deepak" class="member-photo">
                             </div>
                         </div>
                         <div class="member-info">
-                            <span class="member-tag tag-purple">EEE & PCB CORE</span>
-                            <h3 class="member-name" style="font-size: 1.15rem;">Rahul Ranjan Senthil Deepak</h3>
-                            <h4 class="member-role">PCB Layout & Component Sourcing</h4>
+                            <span class="member-tag tag-purple">EEE &amp; PCB Core</span>
+                            <h3 class="member-name">Rahul Ranjan Senthil Deepak</h3>
+                            <h4 class="member-role">PCB Layout &amp; Component Sourcing</h4>
                             <div class="member-skills">
                                 <span>BOM Optimization</span>
                                 <span>Trace Routing</span>
                                 <span>Supply Logistics</span>
                                 <span>LinkedIn Brand</span>
                             </div>
-                            <div class="member-socials">
-                                <a href="https://www.linkedin.com/in/rahul-ranjan-s-97a84038a/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+                            <div class="member-card-footer">
+                                <div class="member-socials">
+                                    <a href="https://www.linkedin.com/in/rahul-ranjan-s-97a84038a/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+                                </div>
+                                <button type="button" class="btn-dossier" data-dossier="12_EEE">View Profile</button>
                             </div>
                         </div>
-                    </div>
-
+                    </article>
                 </div>
             </div>
         </section>
@@ -595,52 +695,64 @@
         <section class="tech-section" id="tech-stack">
             <div class="container">
                 <div class="section-header center">
-                    <span class="section-subtitle">THE ENGINE</span>
-                    <h2 class="section-title">Futuristic Technology Stack</h2>
-                    <div class="section-divider"></div>
+                    <span class="section-subtitle">Technology Stack</span>
+                    <h2 class="section-title">Engineering Stack &amp; Tooling</h2>
                     <p class="section-desc">
-                        Hover or drag the spheres to interact with our technology environment. Each floating sphere contains nodes from our diverse technology modules.
+                        Move your cursor or drag the 3D sphere to explore our domain tooling. Select any category to view active engineering capabilities.
                     </p>
                 </div>
 
                 <div class="tech-sphere-layout">
-                    <!-- Categories Menu -->
                     <div class="tech-categories">
                         <div class="tech-category-card active" data-sphere-idx="0">
-                            <div class="category-indicator ai"></div>
-                            <h4>AI & Machine Learning</h4>
-                            <p>Python, TensorFlow, PyTorch, OpenCV</p>
+                            <div class="category-header-row">
+                                <div class="category-indicator ai"></div>
+                                <h4>AI &amp; Machine Learning</h4>
+                            </div>
+                            <p>Python, TensorFlow, PyTorch, OpenCV, Edge AI</p>
                         </div>
                         <div class="tech-category-card" data-sphere-idx="1">
-                            <div class="category-indicator software"></div>
-                            <h4>Web & Cloud Infrastructure</h4>
-                            <p>React, MERN, Node.js, Firebase, AWS</p>
+                            <div class="category-header-row">
+                                <div class="category-indicator software"></div>
+                                <h4>Web &amp; Cloud Infrastructure</h4>
+                            </div>
+                            <p>React, MERN, Node.js, Firebase, AWS, WebSockets</p>
                         </div>
                         <div class="tech-category-card" data-sphere-idx="2">
-                            <div class="category-indicator hardware"></div>
-                            <h4>Embedded Systems</h4>
-                            <p>ESP32, STM32, Arduino IDE</p>
+                            <div class="category-header-row">
+                                <div class="category-indicator hardware"></div>
+                                <h4>Embedded Systems</h4>
+                            </div>
+                            <p>ESP32, STM32, Arduino IDE, FreeRTOS, MQTT</p>
                         </div>
                         <div class="tech-category-card" data-sphere-idx="3">
-                            <div class="category-indicator eee"></div>
-                            <h4>Electronics & PCB Engineering</h4>
-                            <p>Altium Designer, KiCad, Eagle PCB</p>
+                            <div class="category-header-row">
+                                <div class="category-indicator eee"></div>
+                                <h4>Electronics &amp; PCB Engineering</h4>
+                            </div>
+                            <p>Altium Designer, KiCad, Eagle PCB, SMPS</p>
                         </div>
                         <div class="tech-category-card" data-sphere-idx="4">
-                            <div class="category-indicator marketing"></div>
-                            <h4>Industrial 3D Design</h4>
-                            <p>Fusion 360, SolidWorks, Blender</p>
+                            <div class="category-header-row">
+                                <div class="category-indicator marketing"></div>
+                                <h4>Industrial 3D Design</h4>
+                            </div>
+                            <p>Fusion 360, SolidWorks, Blender, Thermal CAD</p>
                         </div>
                     </div>
 
-                    <!-- 3D Tag Sphere Container -->
-                    <div class="tech-canvas-wrapper">
-                        <div class="sphere-decor">
-                            <div class="sphere-ring r1"></div>
-                            <div class="sphere-ring r2"></div>
+                    <div class="tech-canvas-panel">
+                        <div class="tech-canvas-wrapper">
+                            <canvas id="tagSphereCanvas"></canvas>
+                            <div id="activeCategoryName" class="sphere-overlay-label">AI &amp; Machine Learning</div>
                         </div>
-                        <canvas id="tagSphereCanvas"></canvas>
-                        <div id="activeCategoryName" class="sphere-overlay-label">AI & Machine Learning</div>
+                        <div class="tech-inspector-readout" id="techInspectorReadout">
+                            <div>
+                                <div class="tech-focus-name" id="techFocusName">Edge Vision &amp; Neural Classifiers</div>
+                                <div class="tech-focus-desc" id="techFocusDesc">Real-time inference pipelines optimized for edge devices and cloud orchestration.</div>
+                            </div>
+                            <span class="about-chip" id="techDivisionTag">AI &amp; Systems</span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -650,80 +762,78 @@
         <section class="timeline-section" id="timeline">
             <div class="container">
                 <div class="section-header center">
-                    <span class="section-subtitle">THE PIPELINE</span>
+                    <span class="section-subtitle">Delivery Process</span>
                     <h2 class="section-title">Our Engineering Roadmap</h2>
-                    <div class="section-divider"></div>
                 </div>
 
-                <div class="timeline-flow">
-                    <!-- Step 1 -->
-                    <div class="timeline-step">
+                <div class="timeline-flow" id="timelineFlow">
+                    <div class="timeline-step active" data-phase="0">
                         <div class="timeline-node">1</div>
                         <div class="timeline-content">
-                            <span class="timeline-phase">PHASE 01</span>
+                            <span class="timeline-phase">Phase 01</span>
                             <h3 class="timeline-title">Idea Formulation</h3>
                             <p class="timeline-text">Interdisciplinary brain-trust sessions to review feasibility, client requirements, physics models, and commercial value.</p>
                         </div>
                     </div>
-
-                    <!-- Step 2 -->
-                    <div class="timeline-step">
+                    <div class="timeline-step" data-phase="1">
                         <div class="timeline-node">2</div>
                         <div class="timeline-content">
-                            <span class="timeline-phase">PHASE 02</span>
+                            <span class="timeline-phase">Phase 02</span>
                             <h3 class="timeline-title">Deep Research</h3>
                             <p class="timeline-text">Academic survey, computational modeling, component screening, neural topology design, and initial mathematical verification.</p>
                         </div>
                     </div>
-
-                    <!-- Step 3 -->
-                    <div class="timeline-step">
+                    <div class="timeline-step" data-phase="2">
                         <div class="timeline-node">3</div>
                         <div class="timeline-content">
-                            <span class="timeline-phase">PHASE 03</span>
+                            <span class="timeline-phase">Phase 03</span>
                             <h3 class="timeline-title">Rapid Prototyping</h3>
                             <p class="timeline-text">Breadboard assembly, STM32/ESP32 logic flashes, crude 3D housing prints, and functional interface scripting.</p>
                         </div>
                     </div>
-
-                    <!-- Step 4 -->
-                    <div class="timeline-step">
+                    <div class="timeline-step" data-phase="3">
                         <div class="timeline-node">4</div>
                         <div class="timeline-content">
-                            <span class="timeline-phase">PHASE 04</span>
-                            <h3 class="timeline-title">Validation & Testing</h3>
+                            <span class="timeline-phase">Phase 04</span>
+                            <h3 class="timeline-title">Validation &amp; Testing</h3>
                             <p class="timeline-text">Stress verification, signal logic probes, edge data tests, structural thermal loads, and field calibrations.</p>
                         </div>
                     </div>
-
-                    <!-- Step 5 -->
-                    <div class="timeline-step">
+                    <div class="timeline-step" data-phase="4">
                         <div class="timeline-node">5</div>
                         <div class="timeline-content">
-                            <span class="timeline-phase">PHASE 05</span>
+                            <span class="timeline-phase">Phase 05</span>
                             <h3 class="timeline-title">Industrial Design</h3>
                             <p class="timeline-text">Design of multi-layer Altium PCBs, component sizing (0603/0402), solid chassis CAD development, and thermal venting.</p>
                         </div>
                     </div>
-
-                    <!-- Step 6 -->
-                    <div class="timeline-step">
+                    <div class="timeline-step" data-phase="5">
                         <div class="timeline-node">6</div>
                         <div class="timeline-content">
-                            <span class="timeline-phase">PHASE 06</span>
+                            <span class="timeline-phase">Phase 06</span>
                             <h3 class="timeline-title">Deployment</h3>
                             <p class="timeline-text">Beta rollout to clients, cloud scale setup, firmware OTA channels, and dashboard integrations.</p>
                         </div>
                     </div>
-
-                    <!-- Step 7 -->
-                    <div class="timeline-step">
+                    <div class="timeline-step" data-phase="6">
                         <div class="timeline-node">7</div>
                         <div class="timeline-content">
-                            <span class="timeline-phase">PHASE 07</span>
+                            <span class="timeline-phase">Phase 07</span>
                             <h3 class="timeline-title">Commercialization</h3>
                             <p class="timeline-text">Mass manufacture prep, certifications (CE/FCC), SaaS API packages, and nationwide support models.</p>
                         </div>
+                    </div>
+                </div>
+
+                <div class="timeline-inspector" id="timelineInspector">
+                    <div class="timeline-inspector-info">
+                        <span class="timeline-inspector-badge" id="phaseGateBadge">Phase 01 &mdash; Feasibility &amp; Scoping</span>
+                        <h4 id="phaseInspectorTitle">Idea Formulation &mdash; Deliverable Lock</h4>
+                        <p id="phaseInspectorDetail">Cross-division alignment across AI, Software, Hardware, and EEE leads to lock physical constraints, BOM targets, and deployment milestones.</p>
+                    </div>
+                    <div class="timeline-inspector-nav">
+                        <button type="button" class="btn-step" id="prevPhaseBtn">&larr; Previous</button>
+                        <button type="button" class="btn-step" id="nextPhaseBtn">Next &rarr;</button>
                     </div>
                 </div>
             </div>
@@ -734,245 +844,265 @@
             <div class="container">
                 <div class="section-header">
                     <div class="header-left">
-                        <span class="section-subtitle">LAB LOGS</span>
-                        <h2 class="section-title">Prototype & Blueprint Gallery</h2>
+                        <span class="section-subtitle">Lab Logs</span>
+                        <h2 class="section-title">Prototype &amp; Blueprint Gallery</h2>
                     </div>
                     <div class="header-right">
-                        <span class="gallery-counter">7 ACTIVE MODULES (INC. TESTING)</span>
+                        <span class="gallery-counter">7 Active Modules (Inc. Testing)</span>
                     </div>
                 </div>
 
-                <!-- Masonry Gallery Layout -->
                 <div class="masonry-gallery">
-                    <!-- Item 1 -->
-                    <div class="gallery-item" data-tilt>
+                    <div class="gallery-item" data-blueprint="pcb">
                         <div class="gallery-inner">
-                            <div class="gallery-glow border-blue"></div>
-                            <!-- Futuristic Tech Placeholders inside canvas/SVG -->
-                            <div class="gallery-image-placeholder blue-tint">
-                                <svg viewBox="0 0 100 100" class="gallery-diagram">
-                                    <rect x="10" y="10" width="80" height="80" stroke="rgba(0, 229, 255, 0.4)" stroke-width="0.5" fill="none" />
-                                    <line x1="50" y1="0" x2="50" y2="100" stroke="rgba(0, 229, 255, 0.15)" stroke-width="0.5" />
-                                    <circle cx="50" cy="50" r="25" stroke="rgba(0, 229, 255, 0.3)" stroke-width="1" fill="none" />
-                                    <text x="50" y="52" fill="#00E5FF" font-size="6" font-family="JetBrains Mono" text-anchor="middle">PCB TRACE LAYOUT</text>
+                            <div class="gallery-image-placeholder">
+                                <svg viewBox="0 0 240 140" class="gallery-diagram" aria-hidden="true">
+                                    <rect x="20" y="16" width="200" height="108" rx="8" stroke="rgba(11,99,206,0.28)" stroke-width="1.2" fill="rgba(11,99,206,0.04)"/>
+                                    <path d="M35 45 H85 L105 65 H155 L175 45 H205" stroke="#0b63ce" stroke-width="1.8" fill="none"/>
+                                    <path d="M35 95 H75 L95 75 H145 L165 95 H205" stroke="#e05a12" stroke-width="1.8" fill="none"/>
+                                    <rect x="98" y="54" width="44" height="32" rx="4" fill="#ffffff" stroke="#0a2e5c" stroke-width="1.5"/>
+                                    <circle cx="52" cy="45" r="3.5" fill="#0b63ce"/><circle cx="190" cy="95" r="3.5" fill="#e05a12"/>
+                                    <text x="120" y="74" fill="#0a2e5c" font-size="11" font-weight="700" font-family="JetBrains Mono" text-anchor="middle">MCU</text>
                                 </svg>
                             </div>
                             <div class="gallery-details">
-                                <span class="g-tag blue">PCB DESIGN</span>
+                                <span class="g-tag blue">PCB Design</span>
                                 <h4 class="g-title">Multi-Layer Altium Routing</h4>
+                                <span class="g-action-hint">View technical specs &rarr;</span>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Item 2 -->
-                    <div class="gallery-item" data-tilt>
+                    <div class="gallery-item" data-blueprint="cad">
                         <div class="gallery-inner">
-                            <div class="gallery-glow border-cyan"></div>
-                            <div class="gallery-image-placeholder cyan-tint">
-                                <svg viewBox="0 0 100 100" class="gallery-diagram">
-                                    <path d="M50 15 L80 32 L80 68 L50 85 L20 68 L20 32 Z" stroke="rgba(0, 255, 224, 0.4)" stroke-width="0.5" fill="none" />
-                                    <circle cx="50" cy="50" r="15" stroke="rgba(0, 255, 224, 0.3)" stroke-width="1" fill="none" />
-                                    <text x="50" y="52" fill="#00FFE0" font-size="6" font-family="JetBrains Mono" text-anchor="middle">CHASSIS 3D</text>
+                            <div class="gallery-image-placeholder">
+                                <svg viewBox="0 0 240 140" class="gallery-diagram" aria-hidden="true">
+                                    <polygon points="120,18 182,48 182,94 120,124 58,94 58,48" stroke="#0284c7" stroke-width="1.5" fill="rgba(2,132,199,0.05)"/>
+                                    <polygon points="120,34 162,54 162,86 120,106 78,86 78,54" stroke="#0a2e5c" stroke-width="1.1" fill="none"/>
+                                    <line x1="120" y1="18" x2="120" y2="124" stroke="rgba(10,46,92,0.22)" stroke-dasharray="4 3"/>
+                                    <text x="120" y="74" fill="#0a2e5c" font-size="11" font-weight="700" font-family="JetBrains Mono" text-anchor="middle">CHASSIS CAD</text>
                                 </svg>
                             </div>
                             <div class="gallery-details">
-                                <span class="g-tag cyan">PRODUCT RENDER</span>
+                                <span class="g-tag cyan">Product Render</span>
                                 <h4 class="g-title">Fusion 360 Structural CAD</h4>
+                                <span class="g-action-hint">View thermal &amp; CAD specs &rarr;</span>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Item 3 -->
-                    <div class="gallery-item" data-tilt>
+                    <div class="gallery-item" data-blueprint="sensor">
                         <div class="gallery-inner">
-                            <div class="gallery-glow border-orange"></div>
-                            <div class="gallery-image-placeholder orange-tint">
-                                <svg viewBox="0 0 100 100" class="gallery-diagram">
-                                    <circle cx="50" cy="50" r="30" stroke="rgba(255, 87, 34, 0.4)" stroke-width="0.5" fill="none" />
-                                    <path d="M30 50 L45 65 L70 35" stroke="rgba(255, 87, 34, 0.8)" stroke-width="1.5" fill="none" />
-                                    <text x="50" y="25" fill="#FF5722" font-size="6" font-family="JetBrains Mono" text-anchor="middle">CALIBRATION PASS</text>
+                            <div class="gallery-image-placeholder">
+                                <svg viewBox="0 0 240 140" class="gallery-diagram" aria-hidden="true">
+                                    <path d="M20 85 Q 50 30, 80 85 T 140 85 T 200 50 L 220 50" stroke="#e05a12" stroke-width="2" fill="none"/>
+                                    <circle cx="140" cy="85" r="20" stroke="rgba(224,90,18,0.45)" stroke-width="1.3" fill="rgba(224,90,18,0.08)"/>
+                                    <path d="M132 85 L138 91 L150 78" stroke="#059669" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                                    <text x="120" y="28" fill="#e05a12" font-size="11" font-weight="700" font-family="JetBrains Mono" text-anchor="middle">CALIBRATION PASS</text>
                                 </svg>
                             </div>
                             <div class="gallery-details">
-                                <span class="g-tag orange">PROTOTYPING</span>
+                                <span class="g-tag orange">Prototyping</span>
                                 <h4 class="g-title">Sensor Calibration Testing</h4>
+                                <span class="g-action-hint">View signal specs &rarr;</span>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Item 4 -->
-                    <div class="gallery-item" data-tilt>
+                    <div class="gallery-item" data-blueprint="stm32">
                         <div class="gallery-inner">
-                            <div class="gallery-glow border-purple"></div>
-                            <div class="gallery-image-placeholder purple-tint">
-                                <svg viewBox="0 0 100 100" class="gallery-diagram">
-                                    <rect x="20" y="20" width="60" height="60" rx="5" stroke="rgba(156, 39, 176, 0.4)" stroke-width="0.5" fill="none" />
-                                    <circle cx="50" cy="50" r="10" stroke="rgba(156, 39, 176, 0.5)" fill="none" />
-                                    <text x="50" y="52" fill="#9C27B0" font-size="6" font-family="JetBrains Mono" text-anchor="middle">STM32 OSCILLOSCOPE</text>
+                            <div class="gallery-image-placeholder">
+                                <svg viewBox="0 0 240 140" class="gallery-diagram" aria-hidden="true">
+                                    <polyline points="20,90 45,90 45,45 78,45 78,90 110,90 110,45 148,45 148,90 178,90 178,45 220,45" stroke="#0b63ce" stroke-width="2" fill="none"/>
+                                    <line x1="20" y1="108" x2="220" y2="108" stroke="rgba(15,23,42,0.16)" stroke-width="1"/>
+                                    <text x="120" y="28" fill="#0a2e5c" font-size="11" font-weight="700" font-family="JetBrains Mono" text-anchor="middle">STM32 SPI / I2C BUS</text>
                                 </svg>
                             </div>
                             <div class="gallery-details">
-                                <span class="g-tag purple">LAB RUNS</span>
+                                <span class="g-tag purple">Lab Runs</span>
                                 <h4 class="g-title">Embedded Logic Verification</h4>
+                                <span class="g-action-hint">View firmware specs &rarr;</span>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Item 5 -->
-                    <div class="gallery-item" data-tilt>
+                    <div class="gallery-item" data-blueprint="roadmap">
                         <div class="gallery-inner">
-                            <div class="gallery-glow border-magenta"></div>
-                            <div class="gallery-image-placeholder magenta-tint">
-                                <svg viewBox="0 0 100 100" class="gallery-diagram">
-                                    <circle cx="50" cy="50" r="40" stroke="rgba(255, 0, 127, 0.3)" stroke-width="0.5" fill="none" stroke-dasharray="4, 4" />
-                                    <text x="50" y="52" fill="#FF007F" font-size="6" font-family="JetBrains Mono" text-anchor="middle">CLIENT INTEGRATION</text>
+                            <div class="gallery-image-placeholder">
+                                <svg viewBox="0 0 240 140" class="gallery-diagram" aria-hidden="true">
+                                    <circle cx="58" cy="70" r="16" stroke="#0b63ce" stroke-width="1.6" fill="rgba(11,99,206,0.08)"/>
+                                    <circle cx="120" cy="40" r="16" stroke="#e05a12" stroke-width="1.6" fill="rgba(224,90,18,0.08)"/>
+                                    <circle cx="182" cy="70" r="16" stroke="#059669" stroke-width="1.6" fill="rgba(5,150,105,0.08)"/>
+                                    <line x1="74" y1="62" x2="105" y2="47" stroke="rgba(15,23,42,0.3)" stroke-width="1.5"/>
+                                    <line x1="135" y1="47" x2="167" y2="62" stroke="rgba(15,23,42,0.3)" stroke-width="1.5"/>
+                                    <text x="120" y="114" fill="#0a2e5c" font-size="11" font-weight="700" font-family="JetBrains Mono" text-anchor="middle">CLIENT INTEGRATION</text>
                                 </svg>
                             </div>
                             <div class="gallery-details">
-                                <span class="g-tag magenta">OUTREACH</span>
+                                <span class="g-tag magenta">Outreach</span>
                                 <h4 class="g-title">Client Systems Roadmap</h4>
+                                <span class="g-action-hint">View deployment flow &rarr;</span>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Item 6 -->
-                    <div class="gallery-item" data-tilt>
+                    <div class="gallery-item" data-blueprint="edgeai">
                         <div class="gallery-inner">
-                            <div class="gallery-glow border-blue"></div>
-                            <div class="gallery-image-placeholder blue-tint">
-                                <svg viewBox="0 0 100 100" class="gallery-diagram">
-                                    <path d="M10 50 L90 50 M50 10 L50 90" stroke="rgba(0, 229, 255, 0.2)" stroke-width="0.5" />
-                                    <rect x="30" y="30" width="40" height="40" stroke="#00E5FF" stroke-width="1" fill="none" />
-                                    <text x="50" y="52" fill="#00E5FF" font-size="6" font-family="JetBrains Mono" text-anchor="middle">AI EDGE DEPLOYMENT</text>
+                            <div class="gallery-image-placeholder">
+                                <svg viewBox="0 0 240 140" class="gallery-diagram" aria-hidden="true">
+                                    <rect x="78" y="28" width="84" height="84" rx="10" stroke="#0a2e5c" stroke-width="1.5" fill="rgba(11,99,206,0.05)"/>
+                                    <circle cx="52" cy="48" r="4.5" fill="#0b63ce"/><circle cx="52" cy="92" r="4.5" fill="#0b63ce"/>
+                                    <circle cx="188" cy="48" r="4.5" fill="#e05a12"/><circle cx="188" cy="92" r="4.5" fill="#e05a12"/>
+                                    <line x1="57" y1="48" x2="78" y2="58" stroke="rgba(11,99,206,0.5)" stroke-width="1.4"/>
+                                    <line x1="57" y1="92" x2="78" y2="82" stroke="rgba(11,99,206,0.5)" stroke-width="1.4"/>
+                                    <line x1="162" y1="58" x2="183" y2="48" stroke="rgba(224,90,18,0.5)" stroke-width="1.4"/>
+                                    <line x1="162" y1="82" x2="183" y2="92" stroke="rgba(224,90,18,0.5)" stroke-width="1.4"/>
+                                    <text x="120" y="74" fill="#0a2e5c" font-size="11" font-weight="700" font-family="JetBrains Mono" text-anchor="middle">EDGE AI</text>
                                 </svg>
                             </div>
                             <div class="gallery-details">
-                                <span class="g-tag blue">AI DEPLOYMENT</span>
+                                <span class="g-tag blue">AI Deployment</span>
                                 <h4 class="g-title">Edge AI Model Validations</h4>
+                                <span class="g-action-hint">View vision benchmarks &rarr;</span>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Item 7: SparkDoc AI (Testing Stage) -->
-                    <div class="gallery-item" data-tilt onclick="window.open('projects.html', '_self')" style="cursor: pointer;">
+                    <a class="gallery-item" href="projects.html">
                         <div class="gallery-inner">
-                            <div class="gallery-glow border-orange"></div>
-                            <div class="gallery-image-placeholder orange-tint">
-                                <svg viewBox="0 0 100 100" class="gallery-diagram">
-                                    <rect x="25" y="15" width="50" height="70" rx="4" stroke="rgba(234, 179, 8, 0.6)" stroke-width="1" fill="none" />
-                                    <line x1="33" y1="30" x2="67" y2="30" stroke="rgba(234, 179, 8, 0.8)" stroke-width="1" />
-                                    <line x1="33" y1="42" x2="67" y2="42" stroke="rgba(234, 179, 8, 0.5)" stroke-width="0.8" />
-                                    <line x1="33" y1="54" x2="57" y2="54" stroke="rgba(234, 179, 8, 0.5)" stroke-width="0.8" />
-                                    <circle cx="62" cy="68" r="8" stroke="rgba(255, 0, 60, 0.8)" stroke-width="1" fill="none" />
-                                    <text x="50" y="80" fill="#facc15" font-size="5" font-family="JetBrains Mono" text-anchor="middle">SPARKDOC AI</text>
+                            <div class="gallery-image-placeholder">
+                                <svg viewBox="0 0 240 140" class="gallery-diagram" aria-hidden="true">
+                                    <rect x="70" y="18" width="100" height="104" rx="8" stroke="#d97706" stroke-width="1.5" fill="rgba(217,119,6,0.06)"/>
+                                    <line x1="88" y1="42" x2="152" y2="42" stroke="#e05a12" stroke-width="2"/>
+                                    <line x1="88" y1="60" x2="144" y2="60" stroke="rgba(217,119,6,0.65)" stroke-width="1.5"/>
+                                    <line x1="88" y1="76" x2="132" y2="76" stroke="rgba(217,119,6,0.65)" stroke-width="1.5"/>
+                                    <text x="120" y="108" fill="#b45309" font-size="10.5" font-weight="700" font-family="JetBrains Mono" text-anchor="middle">SPARKDOC AI</text>
                                 </svg>
                             </div>
                             <div class="gallery-details">
-                                <span class="g-tag orange" style="background: rgba(234, 179, 8, 0.25); color: #facc15; border: 1px solid rgba(234, 179, 8, 0.5);">STILL IN TESTING</span>
+                                <span class="g-tag testing">Still in Testing</span>
                                 <h4 class="g-title">SparkDoc AI - Enterprise Form &amp; PPT Engine</h4>
+                                <span class="g-action-hint">Open Client Projects &rarr;</span>
                             </div>
                         </div>
-                    </div>
+                    </a>
                 </div>
             </div>
         </section>
 
-        <!-- ==================== CONTACT COMMAND CENTER ==================== -->
+        <!-- ==================== CONTACT SECTION ==================== -->
         <section class="contact-section" id="contact">
             <div class="container">
                 <div class="section-header center">
-                    <span class="section-subtitle">COMMAND STATION</span>
-                    <h2 class="section-title">Initiate Innovation Mission</h2>
-                    <div class="section-divider"></div>
+                    <span class="section-subtitle">Collaborate</span>
+                    <h2 class="section-title">Start a Project With Us</h2>
                     <p class="section-desc">
-                        Direct connection to the SPARK Brotherhood engineering console.
+                        Connect directly with the SPARK R&amp;D LABS engineering collective to scope your hardware, AI, or software build.
                     </p>
                 </div>
 
-                <div class="contact-card-wrapper" data-tilt>
-                    <div class="cyber-console-bar">
-                        <span class="console-circle red"></span>
-                        <span class="console-circle yellow"></span>
-                        <span class="console-circle green"></span>
-                        <span class="console-title">SPARK_LINK_INIT.EXE</span>
-                    </div>
-
+                <div class="contact-card-wrapper">
                     <div class="contact-grid">
-                        <!-- Left Terminal Info -->
+                        <!-- Left Contact Details -->
                         <div class="terminal-info">
-                            <h3 class="terminal-header">COMMUNICATION DIRECTIVES</h3>
-                            <div class="terminal-text-block">
-                                <p class="command-line"><span class="cmd-prompt">&gt;</span> ping spark-collective.net</p>
-                                <p class="reply-line">Reply from 127.0.0.1: bytes=32 time&lt;1ms TTL=128</p>
+                            <div>
+                                <h3 class="terminal-header">Direct Engineering Desk</h3>
+                                <p class="terminal-sub">Speak directly with our technical leads—no layers, full confidentiality.</p>
+
+                                <div class="directives-list">
+                                    <div class="directive">
+                                        <div class="dir-icon-box">
+                                            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                                        </div>
+                                        <div>
+                                            <h5>Direct Engineer Access</h5>
+                                            <p>Collaborate directly with multidisciplinary leads across AI, Embedded, PCB, and Cloud.</p>
+                                        </div>
+                                    </div>
+                                    <div class="directive">
+                                        <div class="dir-icon-box">
+                                            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                                        </div>
+                                        <div>
+                                            <h5>Email</h5>
+                                            <div class="contact-link-row">
+                                                <a href="mailto:spark12labs@gmail.com" class="contact-link">spark12labs@gmail.com</a>
+                                                <button type="button" class="copy-mini-btn" data-copy="spark12labs@gmail.com">Copy</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="directive">
+                                        <div class="dir-icon-box">
+                                            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                                        </div>
+                                        <div>
+                                            <h5>Phone</h5>
+                                            <div class="contact-link-row">
+                                                <a href="tel:+919345247382" class="contact-link">+91 93452 47382</a>
+                                                <button type="button" class="copy-mini-btn" data-copy="+91 93452 47382">Copy</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="directive">
+                                        <div class="dir-icon-box">
+                                            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                                        </div>
+                                        <div>
+                                            <h5>Strict NDA Protocols</h5>
+                                            <p>Secure design scoping from day one. All schematics and proprietary logic remain protected.</p>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
 
-                            <div class="directives-list">
-                                <div class="directive">
-                                    <span class="dir-icon">⚡</span>
-                                    <div>
-                                        <h5>Direct Command Channel</h5>
-                                        <p>Bypass managers and pitch directly to multidisciplinary engineers.</p>
-                                    </div>
-                                </div>
-                                <div class="directive">
-                                    <span class="dir-icon">✉️</span>
-                                    <div>
-                                        <h5>Telemetry Email</h5>
-                                        <p><a href="mailto:spark12labs@gmail.com" class="contact-link">spark12labs@gmail.com</a></p>
-                                    </div>
-                                </div>
-                                <div class="directive">
-                                    <span class="dir-icon">📞</span>
-                                    <div>
-                                        <h5>Direct Signal Hotline</h5>
-                                        <p><a href="tel:+919345247382" class="contact-link orange">+91 93452 47382</a></p>
-                                    </div>
-                                </div>
-                                <div class="directive">
-                                    <span class="dir-icon">🔒</span>
-                                    <div>
-                                        <h5>Strict NDA Protocols</h5>
-                                        <p>Secure design scoping from step one. Core hardware logic remains sealed.</p>
-                                    </div>
-                                </div>
-                            </div>
-                            
                             <div class="booking-cta-block">
-                                <p class="booking-text">Prefer face-to-face telemetry?</p>
-                                <a href="#" class="btn-book">Book Discovery Call 📅</a>
+                                <p class="booking-text">Prefer a live technical walkthrough?</p>
+                                <button type="button" class="btn-book" id="openDiscoveryBtn">Book Discovery Call</button>
                             </div>
                         </div>
 
-                        <!-- Right Command Form -->
-                        <form class="command-form" id="commandForm">
-                            <!-- ✅ Web3Forms: paste your key below (web3forms.com → enter email → get key) -->
+                        <!-- Right Inquiry Form -->
+                        <form class="command-form" id="commandForm" novalidate>
                             <input type="hidden" name="access_key" id="w3fKey" value="8043e0b9-6aa0-4a5f-b9e8-7bfada84f06a">
+                            <input type="hidden" name="Selected Domains" id="selectedDomainsField" value="General R&D">
+                            <input type="checkbox" name="botcheck" class="honeypot-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+                            <div class="form-group">
+                                <span class="form-label-caps">PROJECT DOMAINS (OPTIONAL)</span>
+                                <div class="domain-chip-group" id="domainChipGroup" role="group" aria-label="Project Domains">
+                                    <button type="button" class="domain-chip" data-domain="AI & Edge Vision">AI &amp; Edge Vision</button>
+                                    <button type="button" class="domain-chip" data-domain="IoT & Embedded">IoT &amp; Embedded</button>
+                                    <button type="button" class="domain-chip" data-domain="Custom PCB">Custom PCB</button>
+                                    <button type="button" class="domain-chip" data-domain="Web / Cloud">Web / Cloud</button>
+                                    <button type="button" class="domain-chip" data-domain="3D CAD & Enclosure">3D CAD &amp; Enclosure</button>
+                                </div>
+                            </div>
+
                             <div class="form-row">
                                 <div class="form-group">
-                                    <label for="cName">OPERATOR NAME</label>
-                                    <input type="text" id="cName" name="Operator Name" placeholder="e.g. Director of Engineering" required>
+                                    <label for="cName">FULL NAME</label>
+                                    <input type="text" id="cName" name="Operator Name" autocomplete="name" maxlength="100" placeholder="e.g. Alex Carter" required>
                                 </div>
                                 <div class="form-group">
-                                    <label for="cEmail">TELEMETRY EMAIL</label>
-                                    <input type="email" id="cEmail" name="Telemetry Email" placeholder="e.g. operator@company.com" required>
+                                    <label for="cEmail">WORK EMAIL</label>
+                                    <input type="email" id="cEmail" name="Telemetry Email" autocomplete="email" maxlength="140" placeholder="e.g. alex@company.com" required>
                                 </div>
                             </div>
 
                             <div class="form-group">
                                 <label for="cCompany">ORGANIZATION</label>
-                                    <input type="text" id="cCompany" name="Organization" placeholder="e.g. Space Corporation" required>
+                                <input type="text" id="cCompany" name="Organization" autocomplete="organization" maxlength="140" placeholder="e.g. Acme Robotics" required>
                             </div>
 
                             <div class="form-group">
-                                <label for="cRequirement">PROJECT MISSION REQUIREMENT</label>
-                                <textarea id="cRequirement" name="Project Requirement" rows="4" placeholder="Briefly detail your required embedded firmware, multi-layer custom PCB, machine learning edge stack or product prototyping requirements..." required></textarea>
+                                <label for="cRequirement">PROJECT REQUIREMENTS</label>
+                                <textarea id="cRequirement" name="Project Requirement" rows="4" maxlength="2500" placeholder="Describe your embedded firmware, multi-layer PCB, AI pipeline, or product prototyping goals..." required></textarea>
                             </div>
 
-                            <!-- Interactive Budget Slider -->
                             <div class="form-group">
                                 <div class="slider-label-row">
-                                    <label for="cBudget">ESTIMATED INVESTMENT RANGE</label>
-                                    <span class="slider-value" id="budgetDisplay">₹10L - ₹25L</span>
+                                    <label for="cBudget">ESTIMATED BUDGET RANGE</label>
+                                    <span class="slider-value" id="budgetDisplay">₹5 Lakhs - ₹10 Lakhs</span>
                                 </div>
                                 <input type="range" id="cBudget" name="Investment Budget" min="1" max="5" value="2" class="cyber-slider">
                                 <div class="slider-ticks">
@@ -984,9 +1114,9 @@
                                 </div>
                             </div>
 
-                            <button type="submit" class="btn-submit glow-blue">
-                                <span class="btn-text">Execute Start Collaboration</span>
-                                <span class="btn-telemetry-arrow">⚡</span>
+                            <button type="submit" class="btn-submit">
+                                <span class="btn-text">Submit Project Inquiry</span>
+                                <span>&rarr;</span>
                             </button>
                         </form>
                     </div>
@@ -997,147 +1127,74 @@
 
     <!-- ==================== FOOTER ==================== -->
     <footer class="main-footer">
-        <div class="footer-glow"></div>
         <div class="container">
             <div class="footer-grid">
-                <!-- Branding -->
                 <div class="footer-branding">
                     <a href="#" class="logo-link footer-logo">
-                        <img src="logo.png" alt="SPARK Logo" class="logo-img">
-                        <span class="brand-name">SPARK <span class="brand-sub">R&D LABS</span></span>
+                        <img src="logo.png" alt="SPARK R&amp;D LABS" class="logo-img">
+                        <span class="brand-name">SPARK <span class="brand-sub">R&amp;D LABS</span></span>
                     </a>
-                    <p class="footer-desc">
-                        "Igniting Innovation, Engineering Reality."
-                    </p>
-                    <div class="footer-contact-info" style="font-size: 0.8rem; font-family: var(--font-telemetry); display: flex; flex-direction: column; gap: 0.35rem; margin-top: -0.3rem;">
-                        <div>✉️ <a href="mailto:spark12labs@gmail.com" class="contact-link">spark12labs@gmail.com</a></div>
-                        <div>📞 <a href="tel:+919345247382" class="contact-link orange">+91 93452 47382</a></div>
+                    <p class="footer-desc">"Igniting Innovation, Engineering Reality."</p>
+                    <div class="footer-contact-info">
+                        <div><a href="mailto:spark12labs@gmail.com" class="contact-link">spark12labs@gmail.com</a></div>
+                        <div><a href="tel:+919345247382" class="contact-link">+91 93452 47382</a></div>
                     </div>
                     <div class="footer-socials">
                         <a href="https://www.facebook.com/share/1PAiXyd3FE/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-                            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                            <svg viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
                         </a>
                         <a href="https://www.instagram.com/sparkrdlabs?igsh=d3NtYzliOXdqZG1n" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-                            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                            <svg viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
                         </a>
                         <a href="https://www.linkedin.com/company/spark-r-d-labs/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                            <svg viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
                         </a>
                         <a href="https://youtube.com/@sparkrdlabs?si=NZlYkTHiioeVEAJ2" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
-                            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
+                            <svg viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
                         </a>
                     </div>
-                    <div class="brotherhood-badge">
-                        <span>12 Brothers • 1 Vision</span>
-                    </div>
+                    <div class="brotherhood-badge">12 Brothers &bull; 1 Vision</div>
                 </div>
 
-                <!-- Domains -->
                 <div class="footer-links">
                     <h5 class="links-header">DOMAINS</h5>
                     <ul>
-                        <li><a href="#team">AI & Data Analytics</a></li>
-                        <li><a href="#team">Embedded & Firmware</a></li>
+                        <li><a href="#team">AI &amp; Data Analytics</a></li>
+                        <li><a href="#team">Embedded &amp; Firmware</a></li>
                         <li><a href="#team">Multi-Layer PCB Routing</a></li>
                         <li><a href="#team">Cloud Operations</a></li>
                         <li><a href="#team">3D Mechanical CAD</a></li>
                     </ul>
                 </div>
 
-                <!-- Legal/Stats -->
                 <div class="footer-telemetry-stats">
-                    <h5 class="links-header">CORE METADATA</h5>
+                    <h5 class="links-header">COLLECTIVE OVERVIEW</h5>
                     <div class="telemetry-info-box">
-                        <div class="stat-line"><span>ACTIVE PROTOCOLS:</span> <span class="green-text">SECURE (TLS 1.3)</span></div>
-                        <div class="stat-line"><span>LOC:</span> <span>INDIA CHANNELS</span></div>
-                        <div class="stat-line"><span>VESSEL VERSION:</span> <span>v3.5.0-ALPHA</span></div>
-                        <div class="stat-line"><span>STATUS:</span> <span class="cyan-text text-blink">MONITORING</span></div>
+                        <div class="stat-line"><span>Security</span> <span class="green-text">NDA &amp; TLS 1.3</span></div>
+                        <div class="stat-line"><span>Location</span> <span>India</span></div>
+                        <div class="stat-line"><span>Divisions</span> <span>4 Core Units</span></div>
+                        <div class="stat-line"><span>Availability</span> <span class="green-text">Open for Projects</span></div>
                     </div>
                 </div>
             </div>
 
             <div class="footer-bottom">
-                <p>&copy; 2026 SPARK R&D LABS. Technically Strong. Practically Deployed. All engineering designs remain protected by the collective.</p>
-                <div class="developer-credit">Designed & Handcoded with premium custom systems.</div>
+                <p>&copy; 2026 SPARK R&amp;D LABS. Technically Strong. Practically Deployed. All engineering designs remain protected by the collective.</p>
+                <span>SPARK R&amp;D Collective</span>
             </div>
         </div>
     </footer>
 
-    <!-- PORTAL TRANSITION OVERLAY -->
-    <div id="portalOverlay" class="portal-overlay"></div>
-    <style>
-        .portal-overlay {
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            width: 5px;
-            height: 5px;
-            background: #00f0ff; /* Cyber blue */
-            border-radius: 50%;
-            transform: translate(-50%, -50%) scale(0);
-            z-index: 99999;
-            pointer-events: none;
-            box-shadow: 0 0 50px 20px #00f0ff, inset 0 0 50px 20px #fff;
-            transition: transform 0.4s cubic-bezier(0.5, 0, 0.1, 1), background 0.3s ease 0.1s, box-shadow 0.3s ease 0.1s;
-        }
-
-        .portal-overlay.expand {
-            transform: translate(-50%, -50%) scale(500); /* Expands to cover screen */
-            background: #ff003c; /* Transitions to Mass Red */
-            box-shadow: 0 0 200px 100px #ff003c, inset 0 0 100px 50px #ffb700;
-        }
-    </style>
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const projectLinks = document.querySelectorAll('a[href="projects.html"]');
-            const portal = document.getElementById('portalOverlay');
-            
-            const AudioContext = window.AudioContext || window.webkitAudioContext;
-            let audioCtx;
-
-            function playWarpSound() {
-                if (!audioCtx) audioCtx = new AudioContext();
-                if (audioCtx.state === 'suspended') audioCtx.resume();
-                
-                const osc = audioCtx.createOscillator();
-                const gainNode = audioCtx.createGain();
-                
-                // Portal warp sound
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(30, audioCtx.currentTime);
-                osc.frequency.exponentialRampToValueAtTime(1200, audioCtx.currentTime + 0.4);
-                
-                gainNode.gain.setValueAtTime(0.5, audioCtx.currentTime);
-                gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
-                
-                osc.connect(gainNode);
-                gainNode.connect(audioCtx.destination);
-                
-                osc.start();
-                osc.stop(audioCtx.currentTime + 0.4);
-            }
-
-            projectLinks.forEach(link => {
-                link.addEventListener('click', (e) => {
-                    // Only intercept if it's the same tab
-                    if (link.target === '_blank') return;
-                    
-                    e.preventDefault();
-                    playWarpSound();
-                    
-                    // Trigger the portal expansion
-                    portal.classList.add('expand');
-                    
-                    // Wait for animation to cover screen, then navigate
-                    setTimeout(() => {
-                        window.location.href = link.href;
-                    }, 400);
-                });
-            });
-        });
-    </script>
+    <!-- Shared Interactive Modal & Toast -->
+    <div class="spark-modal-backdrop" id="sparkModalBackdrop" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="spark-modal">
+            <button type="button" class="spark-modal-close" id="sparkModalClose" aria-label="Close modal">&times;</button>
+            <div id="sparkModalBody"></div>
+        </div>
+    </div>
+    <div class="spark-toast" id="sparkToast" role="status" aria-live="polite"></div>
 
     <!-- Main Controller JS -->
-    <script src="script.js"></script>
+    <script src="script.js?v=5.0"></script>
 </body>
 </html>

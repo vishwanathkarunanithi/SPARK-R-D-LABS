@@ -639,50 +639,74 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /* ==========================================
-       6. LAB LOGS TECHNICAL SPEC MODAL
+       6. REAL R&D PROJECT BRIEF MODAL
        ========================================== */
     const blueprintCatalog = {
-        pcb: {
-            tag: 'PCB Design • EEE & Power',
-            title: 'Multi-Layer Altium Routing',
-            lead: 'Leo Benadict Arockiasamy & Balaji M',
-            summary: '4-to-6 layer impedance-controlled PCB architectures engineered for noisy mixed-signal industrial environments.',
-            specs: ['Impedance-matched USB/SPI/MIPI differential pairs', 'Integrated SMPS buck/boost regulation & EMI ground pours', '0603/0402 SMD compact footprint optimization']
+        dart: {
+            tag: 'NI LabVIEW • Clinical Rover (Mar 2026 – Present)',
+            title: 'D.A.R.T.: Distributed Acquisition & Rover Telemetry',
+            lead: 'Vishwanath Karunanithi, Asha, Karthika & Team',
+            summary: 'Compact teleoperated rover payload engineered for seamless remote data acquisition and clinical triage, solving mobility restrictions of bulky stationary patient monitors.',
+            specs: [
+                'Miniaturized I2C medical vital-sign scanning integrated into a single mobile unit',
+                'NI LabVIEW & Arduino IDE real-time telemetry and operator control loop',
+                'Associated with Aadhyaa Skills Research and Development'
+            ]
         },
-        cad: {
-            tag: 'Product Render • Hardware & 3D',
-            title: 'Fusion 360 Structural CAD',
-            lead: 'Vishwanath Karunanithi',
-            summary: 'Precision-engineered mechanical enclosures balancing thermal dissipation, ingress protection, and rapid fabrication.',
-            specs: ['Parametric boss & snap-fit assembly tolerances', 'Thermal venting & heatsink clearance modeling', 'Direct STEP/STL handoff for SLA, FDM, or CNC tooling']
+        antolin: {
+            tag: 'Industrial Edge AI • Deployed',
+            title: 'Edge AI SOP Validator — Grupo Antolin',
+            lead: 'SPARK R&D LABS, Vishwanath Karunanithi, Krithi, Devasimman & Team',
+            summary: 'Edge AI "Digital Co-Pilot" deployed to eliminate defect leakage during high-speed Stage 3 sunvisor assembly, tracking operator hand movements across 41 manual quality checks.',
+            specs: [
+                'Behavioral algorithmic validation enforcing Standard Operating Procedure (SOP) compliance',
+                'Overcomes human cognitive bottlenecks on high-speed assembly lines',
+                'Successfully deployed industrial Edge AI system'
+            ]
         },
-        sensor: {
-            tag: 'Prototyping • Hardware & 3D',
-            title: 'Sensor Calibration Testing',
-            lead: 'Bharath Velan S & Purushothaman K.S',
-            summary: 'Multi-point analog conditioning and sensor fusion calibration loops ensuring deterministic readings across temperature drift.',
-            specs: ['ADC noise-floor filtering & PGA gain tuning', 'Multi-sensor Kalman & complementary filtering', 'Automated field drift pass/fail logging']
+        energy: {
+            tag: 'ESP32 • NI LabVIEW • Smart Grid',
+            title: 'AIoT Energy Sentinel: Cloud-Connected Grid Fault Monitor',
+            lead: 'Vishwanath Karunanithi, Balaji M, Bharath Velan S & Team',
+            summary: 'IoT-enabled smart distribution grid comparing voltage and current between substation and destination in real time to detect line breaks or power theft.',
+            specs: [
+                'Continuous substation-to-load differential telemetry via ESP32 & NI LabVIEW',
+                'Automatic safety power cutoff upon line fault or tampering detection',
+                'Live ThingSpeak cloud dashboard logging exact fault diagnostics'
+            ]
         },
-        stm32: {
-            tag: 'Lab Runs • Embedded Firmware',
-            title: 'Embedded Logic Verification',
-            lead: 'Gurumoorthy N & Purushothaman K.S',
-            summary: 'Bare-metal and FreeRTOS firmware validated on logic analyzers and oscilloscopes for deterministic execution.',
-            specs: ['DMA-driven SPI/I2C/UART peripheral buses', 'Watchdog fail-safe & brownout recovery', 'Secure OTA firmware staging partitions']
+        bioguardian: {
+            tag: 'MedTech • Yukti 2025 Finalist • 1st Prize Techstrom’26',
+            title: 'Bio Guardian — Post-Accident Assessment',
+            lead: 'Vishwanath Karunanithi, Purushothaman K.S, Senthil Nathan S & Team',
+            summary: 'Integrated non-invasive health monitor measuring ECG, EEG, EMG, EOG, SpO2, and blood pressure in real time for emergency care and remote patient monitoring.',
+            specs: [
+                'ESP32 multi-parameter biopotential acquisition streamed to a secure cloud web dashboard',
+                '1st Prize in Project Expo at Techstrom’26 (Vel Tech Multi Tech)',
+                'Finalist at MoE Innovation Cell Yukti Innovation Challenge 2025 (Regional Meet Chennai)'
+            ]
         },
-        roadmap: {
-            tag: 'Outreach • Systems Strategy',
-            title: 'Client Systems Roadmap',
-            lead: 'Bhuvaneswaran R & Growth Team',
-            summary: 'End-to-end architecture blueprints aligning client business milestones with hardware and software sprint gates.',
-            specs: ['Feasibility & BOM cost modeling upfront', 'Milestone-gated hardware & cloud deliverables', 'NDA-protected IP ownership transfer']
+        qnexus: {
+            tag: 'Quantum AI-EDA • RIT QUANT-A-THON ’26',
+            title: 'Q-NEXUS AI: Autonomous Quantum Chip Design Platform',
+            lead: 'Vishwanath Karunanithi, Bharath Velan S, Poovarasan & Team',
+            summary: 'Autonomous AI-EDA bridge solving manual, repetitive superconducting transmon qubit layout generation in under 5 seconds.',
+            specs: [
+                'End-to-end automated workflow accelerating transmon qubit cell layout consistency',
+                'Built and pitched during the 36-hour RIT QUANT-A-THON ’26 (IBM & National Quantum Mission)',
+                'Reduces human layout error across large-scale qubit architectures'
+            ]
         },
-        edgeai: {
-            tag: 'AI Deployment • AI & Systems',
-            title: 'Edge AI Model Validations',
-            lead: 'Siddagunta Bhoumik Reddy',
-            summary: 'Quantized PyTorch and TensorFlow vision pipelines benchmarked for low-latency on-device inference.',
-            specs: ['INT8/FP16 ONNX & TensorRT quantization', 'Live camera pipeline telemetry & confidence thresholding', 'Cloud sync for continuous model improvement']
+        smartpds: {
+            tag: 'STM32 + AI • 1st Prize DEXTERO ’26',
+            title: 'Smart-PDS & Three-Layer Anti-Piracy Sentinel',
+            lead: 'Vishwanath Karunanithi, Senthil Nathan S, Purushothaman K.S, Sam Kishore S & Team',
+            summary: 'Dual hardware-AI security systems: Smart-PDS supply-chain anomaly sentinel and a 3-layer theatre anti-piracy system.',
+            specs: [
+                'Smart-PDS: STM32F401CC + ESP-01 Wi-Fi + 2FA (MFRC522 RFID & R307S Fingerprint) + HX711 Load Cell & NEMA 17 Stepper',
+                'Anti-Piracy Detection: 3-layer prevention, traceability & AI inference; 1st Prize at DEXTERO ’26 (R.M.D. Engineering College)',
+                'Real-time tampering and logistical leakage detection'
+            ]
         }
     };
 
